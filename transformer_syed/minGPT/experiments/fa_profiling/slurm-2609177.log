@@ -1,0 +1,59 @@
+Loading python/3.12.9/oegpall
+  Loading requirement: gcc-runtime/13.2.0/yimvxxm bzip2/1.0.8/itttwfv
+    gcc-runtime/13.2.0/s3f7i6x libmd/1.0.4/ngvfltj libbsd/0.12.1/6of6olc
+    expat/2.6.2/zoq445h ncurses/6.4/zqsx2w2 readline/8.2/hmsgdsx
+    gdbm/1.23/gtrssid libiconv/1.17/pmxhi4x xz/5.4.6/uxouxrg
+    zlib-ng/2.1.5/uctcqfl libxml2/2.10.3/vdqe2g3 pigz/2.8/pmmdaqf
+    zstd/1.5.5/juuobg2 tar/1.34/5prin2y gettext/0.22.4/iy5z4el
+    libffi/3.4.4/vqf2avv libxcrypt/4.4.35/zvatbxx openssl/3.4.0/pholr53
+    sqlite/3.43.2/o22u32h util-linux-uuid/2.38.1/mse45hb
+Sun Nov 29 00:02:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A30                     Off |   00000000:E3:00.0 Off |                    0 |
+| N/A   39C    P0             32W /  165W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"host": "gpu-4-22.int.turing.wpi.edu", "job": "2609177", "torch": "2.14.0+cu130", "cuda": "13.0", "gpu": "NVIDIA A30", "sm_count": 56, "precision": "FP32; TF32 disabled", "seed": 42, "study": "/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/runs/20261116_ax_reference_v1/basketball_fp32", "frozen_source": "/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/runs/20261116_ax_reference_v1/snapshot/repo", "kernel_source": "/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/runs/20261116_ax_reference_v1/snapshot/repo/experiments/flash_attention/results/fp16_hyperparameter_search/attention.py", "kernel_sha256": "249b68a6cfa3fb9265acb6d35fa670dda0d5a2fea7a625903fd51262e922ca71"}
+number of parameters: 124.44M
+TIMING full_eager {"wall_ms": 2317.130838986486, "prefill_ms": 35.372032165527344, "decode_ms": 2281.68505859375, "peak_allocated_bytes": 826739200, "peak_reserved_bytes": 1117782016, "baseline_allocated_bytes": 716022272, "end_allocated_bytes": 716238848, "cache_bytes": 0, "decode_ms_per_token_step": 36.21722315228175, "aggregate_tokens_per_second": 27.620365204751934} tokens_equal True
+USDT:2026-11-29 00:03:58 687895:687895 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-29 00:04:01 687895:687895 SyncActivityProfilerHandler.cpp:46] profiler_stop
+TRACE_COMPLETE full_eager
+TIMING full_fa8 {"wall_ms": 3268.3053190121427, "prefill_ms": 48.41417694091797, "decode_ms": 3219.81103515625, "peak_allocated_bytes": 784922112, "peak_reserved_bytes": 836763648, "baseline_allocated_bytes": 716029952, "end_allocated_bytes": 716246528, "cache_bytes": 0, "decode_ms_per_token_step": 51.10811166914682, "aggregate_tokens_per_second": 19.58201384298583} tokens_equal True
+USDT:2026-11-29 00:04:44 687895:687895 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-29 00:04:48 687895:687895 SyncActivityProfilerHandler.cpp:46] profiler_stop
+TRACE_COMPLETE full_fa8
+TIMING full_fa4 {"wall_ms": 19008.474773028865, "prefill_ms": 51.275230407714844, "decode_ms": 18957.0078125, "peak_allocated_bytes": 784922112, "peak_reserved_bytes": 836763648, "baseline_allocated_bytes": 716029952, "end_allocated_bytes": 716246528, "cache_bytes": 0, "decode_ms_per_token_step": 300.90488591269843, "aggregate_tokens_per_second": 3.366919269651747} tokens_equal True
+number of parameters: 124.44M
+TIMING lora_cached_eager {"wall_ms": 812.4910220503807, "prefill_ms": 51.250816345214844, "decode_ms": 761.1368408203125, "peak_allocated_bytes": 923409408, "peak_reserved_bytes": 1012924416, "baseline_allocated_bytes": 735428608, "end_allocated_bytes": 806717952, "cache_bytes": 70705152, "decode_ms_per_token_step": 12.081537155877976, "aggregate_tokens_per_second": 78.77010116184583} tokens_equal True
+USDT:2026-11-29 00:07:03 687895:687895 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-29 00:07:06 687895:687895 SyncActivityProfilerHandler.cpp:46] profiler_stop
+TRACE_COMPLETE lora_cached_eager
+TIMING lora_cached_fa8 {"wall_ms": 785.4250950040296, "prefill_ms": 77.49305725097656, "decode_ms": 707.8684692382812, "peak_allocated_bytes": 901080576, "peak_reserved_bytes": 977272832, "baseline_allocated_bytes": 735436288, "end_allocated_bytes": 810357760, "cache_bytes": 70705152, "decode_ms_per_token_step": 11.236007448226687, "aggregate_tokens_per_second": 81.48453672679207} tokens_equal True
+USDT:2026-11-29 00:07:51 687895:687895 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-29 00:07:55 687895:687895 SyncActivityProfilerHandler.cpp:46] profiler_stop
+TRACE_COMPLETE lora_cached_fa8
+ATTENTION_ONLY {"mode": "eager", "nq": 896, "nk": 896, "past": 0, "event_ms_median": 1.2337919473648071, "max_abs_error": 0.0, "allclose": true}
+ATTENTION_ONLY {"mode": "fa8", "nq": 896, "nk": 896, "past": 0, "event_ms_median": 3.312544107437134, "max_abs_error": 9.5367431640625e-07, "allclose": true, "kernel": {"grid": [12], "warps": 8, "n_regs": 80, "n_spills": 0, "shared_bytes": 57600}}
+ATTENTION_ONLY {"mode": "fa4", "nq": 896, "nk": 896, "past": 0, "event_ms_median": 2.796447992324829, "max_abs_error": 9.5367431640625e-07, "allclose": true, "kernel": {"grid": [12], "warps": 4, "n_regs": 255, "n_spills": 56, "shared_bytes": 57600}}
+ATTENTION_ONLY {"mode": "eager", "nq": 959, "nk": 959, "past": 0, "event_ms_median": 1.1671680212020874, "max_abs_error": 0.0, "allclose": true}
+ATTENTION_ONLY {"mode": "fa8", "nq": 959, "nk": 959, "past": 0, "event_ms_median": 2.867136001586914, "max_abs_error": 8.046627044677734e-07, "allclose": true, "kernel": {"grid": [12], "warps": 8, "n_regs": 80, "n_spills": 0, "shared_bytes": 57600}}
+ATTENTION_ONLY {"mode": "fa4", "nq": 959, "nk": 959, "past": 0, "event_ms_median": 25.00543975830078, "max_abs_error": 8.046627044677734e-07, "allclose": true, "kernel": {"grid": [12], "warps": 4, "n_regs": 32, "n_spills": 1290, "shared_bytes": 57600}}
+ATTENTION_ONLY {"mode": "eager", "nq": 1, "nk": 959, "past": 958, "event_ms_median": 0.1985280066728592, "max_abs_error": 0.0, "allclose": true}
+ATTENTION_ONLY {"mode": "fa8", "nq": 1, "nk": 959, "past": 958, "event_ms_median": 0.24403199553489685, "max_abs_error": 1.4901161193847656e-07, "allclose": true, "kernel": {"grid": [12], "warps": 8, "n_regs": 80, "n_spills": 0, "shared_bytes": 57600}}
+ATTENTION_ONLY {"mode": "fa4", "nq": 1, "nk": 959, "past": 958, "event_ms_median": 0.2624639868736267, "max_abs_error": 1.4901161193847656e-07, "allclose": true, "kernel": {"grid": [12], "warps": 4, "n_regs": 255, "n_spills": 50, "shared_bytes": 57600}}
+PROFILE_COMPLETE

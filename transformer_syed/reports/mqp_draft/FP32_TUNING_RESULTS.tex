@@ -1,0 +1,200 @@
+% Results fragment. Requires booktabs and tabularx, already loaded by MQP_REPORT_UPDATED.tex.
+% Data: experiments/ax_optimization/runs/20261116_ax_reference_v1/basketball_fp32/
+% ax_selection.json, CALIBRATION.csv, calibration-0.json, CONFIRMATION.csv, QUALITY.csv.
+% Across-workload summary: reports/ax_studies_20261118/TUNING_JOINT.csv (Basketball FP32).
+
+\subsection{FlashAttention kernel tuning}
+\label{sec:fp32-flash-tuning-results}
+
+We evaluated the custom FlashAttention-1-derived kernel on the FP32
+basketball task on an NVIDIA A30 with TF32 disabled. The search covered
+eight combinations of query tile size ($16$ or $32$ positions per tile),
+key/value tile size ($32$ or $64$ positions per tile), and warp count
+($4$ or $8$ warps per Triton program). We used the fully fine-tuned
+checkpoint with KV caching disabled. For each workload, we selected the
+fastest and slowest FlashAttention settings that passed the calibration
+checks and reevaluated them on a separate set of synthetic serving prompts. Calibration
+used seed 42. Confirmation used seven measured requests per configuration
+for each of three checkpoint seeds (42, 43, and 44).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Xccrrrr@{}}
+\toprule
+Attention &
+\shortstack{Query $\times$\\key/value tile} &
+Warps &
+\shortstack{Request\\time (ms)} &
+\shortstack{Speedup\\vs. eager} &
+\shortstack{Peak GPU\\memory (MiB)} &
+\shortstack{Memory\\change} \\
+\midrule
+Eager & --- & --- & 2345.6 & $1.00\times$ & 788.8 & $0.0\%$ \\
+\textbf{Selected FlashAttention} & $32\times64$ & 8 & 3263.6 & $0.72\times$ & 748.9 & $-5.1\%$ \\
+Slowest in calibration & $32\times64$ & 4 & 18936.5 & $0.12\times$ & 748.9 & $-5.1\%$ \\
+\bottomrule
+\end{tabularx}
+\caption{Standalone FlashAttention confirmation at inference batch size 1,
+with an 896-token prompt and 64 generated tokens. Request time and peak
+allocated GPU memory are medians of the three seed-level medians.
+Speedup is the median of the seed-paired latency ratios. Memory change
+compares the displayed configurations using the unrounded memory medians.
+All rows passed numerical and greedy-token parity checks for all three seeds.}
+\label{tab:fp32-flash-confirmation}
+\end{table}
+
+At batch size 1 (Table~\ref{tab:fp32-flash-confirmation}), increasing the
+warp count from four to eight at the same tile sizes reduced median
+request time by 82.8\% ($5.80\times$) with the same peak memory. Relative
+to eager attention, the selected kernel used 5.1\% less memory but took
+39.1\% longer. At batch size 4 with the same prompt and output lengths,
+the same kernel reduced request time from 8571.2 to 7464.5~ms and peak
+memory from 1095.3 to 927.7~MiB (15.3\% less). Thus, the latency comparison
+with eager attention changed with inference batch size.
+
+\subsection{Combining LoRA, KV caching, and FlashAttention}
+\label{sec:fp32-combined-tuning-results}
+
+Table~\ref{tab:fp32-optimization-settings} shows the candidate settings and
+selection criteria for the three methods. Ax proposed the LoRA training
+configurations. We selected the full-budget finalist with the lowest mean
+validation negative log-likelihood (NLL) across three seeds. Its mean
+validation NLL was 0.0180. We then held the LoRA checkpoints fixed
+and compared two ways of choosing serving settings. \emph{Independent
+selection} chose the FlashAttention kernel with the cache off and the
+cache policy with eager attention, then enabled both choices together.
+\emph{Joint selection} evaluated all 24 pairs of FlashAttention settings
+and enabled cache policies on those same LoRA checkpoints. Both procedures
+used calibration latency to select among eligible settings. This design
+estimates the effect of tuning the two serving components together for a
+validation-selected LoRA configuration. A shared objective over both
+training and serving would require searching LoRA settings jointly with
+attention and cache settings.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Component & Settings evaluated & Settings selected \\
+\midrule
+LoRA training &
+Rank $\{2,4,8,16,32\}$, scaling ratio $\alpha/r\in\{1,2,4\}$,
+learning rate $[10^{-4},10^{-3}]$ on a log scale, effective batch
+$\{4,8,16,32\}$ (32 at full budget only), attention or all Transformer
+projections, and dropout and weight decay each in $[0,0.1]$.
+Padded training length was fixed at 128. &
+Rank 32, $\alpha=32$ ($\alpha/r=1$), learning rate $3.67\times10^{-4}$,
+effective batch and microbatch both 4, all Transformer projections,
+adapter dropout 0.0411, and weight decay 0. \\
+\addlinespace
+FlashAttention &
+Query tile $\{16,32\}$, key/value tile $\{32,64\}$, and warps $\{4,8\}$. &
+Query tile 32, key/value tile 64, and 8 warps. \\
+\addlinespace
+KV caching &
+Dynamic growth, static allocation sized to the request, and static
+allocation sized to the model's context limit. &
+Dynamic growth. \\
+\bottomrule
+\end{tabularx}
+\caption{Search spaces and selected settings. Serving selections shown
+are for inference batch size 1, an 896-token prompt, and 64 generated
+tokens. Independent and joint selection chose the same kernel and cache
+policy for this workload. The standalone FlashAttention and KV-cache
+comparisons on the full fine-tuning checkpoint also selected these settings.}
+\label{tab:fp32-optimization-settings}
+\end{table}
+
+Table~\ref{tab:fp32-combined-confirmation} separates the effect of enabling
+methods from the effect of tuning their settings together. At batch size 1,
+the independently and jointly selected versions both completed the request
+in about 625~ms because they chose identical settings. Relative to the
+full fine-tuning baseline, the joint configuration achieved a
+$3.77\times$ speedup and used 9.0\% more peak GPU memory. On the same LoRA
+checkpoint with dynamic caching, enabling the selected FlashAttention
+kernel reduced latency by 5.6\% (662.3 to 625.2~ms) and peak memory by
+2.4\% (881.0 to 859.7~MiB). The two checkpoints also differed in held-out
+primary-field accuracy, which averaged 89.4\% for the selected LoRA
+checkpoint and 24.4\% for the full fine-tuning control across three seeds.
+The rows sharing the LoRA checkpoint provide the direct serving comparison.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Configuration &
+\shortstack{Request\\time (ms)} &
+\shortstack{Speedup\\vs. baseline} &
+\shortstack{Peak GPU\\memory (MiB)} &
+\shortstack{Memory\\change} \\
+\midrule
+Full fine-tuning, eager, cache off (baseline) & 2345.6 & $1.00\times$ & 788.8 & $0.0\%$ \\
+FlashAttention only & 3263.6 & $0.72\times$ & 748.9 & $-5.1\%$ \\
+KV cache only & 415.8 & $5.67\times$ & 862.5 & $+9.3\%$ \\
+LoRA only & 2577.0 & $0.91\times$ & 806.7 & $+2.3\%$ \\
+\addlinespace
+LoRA + KV cache & 662.3 & $3.56\times$ & 881.0 & $+11.7\%$ \\
+LoRA + FlashAttention & 3497.5 & $0.67\times$ & 766.4 & $-2.8\%$ \\
+\addlinespace
+All three, independently selected & 624.5 & $3.76\times$ & 859.7 & $+9.0\%$ \\
+\textbf{All three, jointly selected} & 625.2 & $3.77\times$ & 859.7 & $+9.0\%$ \\
+All three, slowest pair in calibration & 673.3 & $3.49\times$ & 832.4 & $+5.5\%$ \\
+\bottomrule
+\end{tabularx}
+\caption{Confirmation at inference batch size 1, with an 896-token prompt
+and 64 generated tokens. The slowest pair used a $16\times32$ tile,
+8 warps, and a static cache sized to the model context. All rows passed
+numerical and greedy-token parity checks on their own checkpoints for
+all three seeds. Speedups are medians of seed-paired ratios. Memory changes
+are relative to the full fine-tuning baseline.}
+\label{tab:fp32-combined-confirmation}
+\end{table}
+
+Table~\ref{tab:fp32-joint-workloads} compares all-three runs with different
+serving settings. At batch size 1, the fixed reference used the kernel's
+initial tile and warp settings with dynamic caching. The jointly selected
+kernel reduced calibration latency from 635.1 to 622.0~ms (2.1\%) at the
+same peak memory. Both rows use the same LoRA checkpoint, cache policy,
+and calibration prompt on checkpoint seed 42. This comparison measures tuning
+of serving settings after LoRA selection.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}Xclrr@{}}
+\toprule
+Serving configuration &
+\shortstack{Tile /\\warps} & Cache policy &
+\shortstack{Request\\time (ms)} &
+\shortstack{Peak GPU\\memory (MiB)} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Batch 1, calibration (seed 42)}} \\
+Fixed serving reference & $16\times32$ / 4 & Dynamic & 635.1 & 859.7 \\
+Joint selection & $32\times64$ / 8 & Dynamic & 622.0 & 859.7 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Batch 4, confirmation (three seeds)}} \\
+Independent selection & $32\times64$ / 8 & Static request & 716.0 & 1198.6 \\
+Joint selection & $32\times64$ / 8 & Dynamic & 690.7 & 1336.3 \\
+\bottomrule
+\end{tabularx}
+\caption{Effect of serving settings with all three methods enabled.
+Both comparisons use the same selected LoRA training configuration,
+896 prompt tokens, and 64 generated tokens. Each pair is compared
+within its own measurement stage and batch size.}
+\label{tab:fp32-joint-workloads}
+\end{table}
+
+At batch size 4 (Table~\ref{tab:fp32-joint-workloads}), the two procedures
+selected the same FlashAttention kernel but different cache policies.
+Joint selection reduced median request time by 3.5\% at the cost of
+11.5\% more peak memory than independent selection. Across the 24 measured
+workloads (three inference batch sizes, four prompt lengths, and two output
+lengths), joint selection changed the chosen settings in 22 workloads.
+The median of the workload-level, seed-paired independent-to-joint
+latency ratios was $1.027\times$.

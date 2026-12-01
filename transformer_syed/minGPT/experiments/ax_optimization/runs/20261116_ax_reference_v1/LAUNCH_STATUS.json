@@ -1,0 +1,23 @@
+{
+  "status": "SUBMITTED_SEQUENTIALLY",
+  "latest_study": "spam_fp32",
+  "active_recorded_jobs": 32,
+  "numerical_policy": {
+    "version": "fp64-attention-reference-v1",
+    "fp16_kernel_atol": 0.005,
+    "fp16_kernel_rtol": 0.01,
+    "fp32_kernel_atol": 0.0003,
+    "fp32_kernel_rtol": 0.0003,
+    "fp16_model_relative_l2": 0.005,
+    "fp16_model_scaled_max": 0.01,
+    "fp32_model_atol": 0.0003,
+    "fp32_model_rtol": 0.0003,
+    "legacy_atol": 0.0003,
+    "legacy_rtol": 0.0003,
+    "task_metric_drop_max": 0.01,
+    "validation_nll_increase_max": 0.01,
+    "exact_greedy_tokens_required": true,
+    "reference": "FP64 attention on identical quantized Q/K/V; outputs cast to original operand dtype",
+    "scope": "Engineering acceptance limits, not universal error bounds or statistical noninferiority guarantees"
+  }
+}

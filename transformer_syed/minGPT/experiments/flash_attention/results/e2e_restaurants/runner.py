@@ -16,6 +16,9 @@ def freeze_matrix(out):
     chosen=s.stage_results(out,'selection');assert chosen['frozen_before_test']
     rows=[json.loads(f.read_text()) for f in (out/'trials').glob('*/result.json')]
     eligible=[r for r in rows if r.get('complete') and r['examples']==9600 and r['seed']==42 and r['config']['method']=='lora']
+    if (out/'ax_full_trials.json').exists():
+        candidates=[r['config'] for r in json.loads((out/'ax_full_trials.json').read_text()) if r['complete']]
+        eligible=[r for r in eligible if r['config'] in candidates]
     poor=max(eligible,key=lambda r:(r['validation_nll'],s.uid(r['config'])))
     plan=dict(task='e2e',precision=s.PRECISION,seeds=[42,43,44],examples=9600,
         configs=dict(off=chosen['full_control'],best=chosen['winner'],poor=poor['config']),
@@ -28,9 +31,19 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('stage');p.add_argument('--out',type=Path,required=True);p.add_argument('--shard',type=int,default=0)
     a=p.parse_args();out=a.out.resolve();integrity(out)
     plan=json.loads((out/'search_plan.json').read_text());s.TASK='e2e';s.PRECISION=plan['precision']
+    if a.stage=='ax_diagnostics':
+        s.setup();m.install_capacity_cache()
+        from ax_search import diagnostics
+        diagnostics(s,out);return
+    if a.stage=='ax_search':
+        s.setup();m.install_capacity_cache()
+        from ax_search import search
+        search(s,out);return
     if a.stage=='report':
         from reporting import build
         build(out)
+        if plan.get('search_method')=='Ax':
+            assert json.loads((out/'AX_SEARCH_STATUS.json').read_text())['complete']
         assert json.loads((out/'REPORT_STATUS.json').read_text())['status']=='COMPLETE','Incomplete report cannot release next precision'
         return
     if a.stage=='freeze':freeze_matrix(out);return
@@ -43,9 +56,9 @@ def main():
         encoded=task.encode(rows,s.tokenizer,256,s.torch)
         assert all(int((y!=-1).sum())>1 for x,y in encoded)
         model=s.build(dict(s.grid()[0],method='full'),42).eval()
-        metrics,outputs=task.evaluate(model,s.load_rows(s.data_path('test')),s.tokenizer,s.torch,
+        metrics,outputs=task.evaluate(model,s.load_rows(s.data_path('validation'))[:4],s.tokenizer,s.torch,
             config=dict(backend='eager',bm=16,bn=32,warps=4,cache_mode='off'),configure=m.configure)
-        s.write(out/'pretrained-test.json',dict(metrics=metrics,outputs=outputs))
+        s.write(out/'natural_smoke.json',dict(metrics=metrics,outputs=outputs))
         # New cache-capacity policy is verified before matrix use.
         w=dict(batch=1,prompt_tokens=39,new_tokens=8)
         x=s.torch.randint(0,50257,(1,39),device='cuda');ref=m.reference(model,x,w);checks=[]

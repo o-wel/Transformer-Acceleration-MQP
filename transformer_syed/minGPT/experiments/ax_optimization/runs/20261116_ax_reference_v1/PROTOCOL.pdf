@@ -1,0 +1,231 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 4567 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(# Ax follow-up with independently audited numerical tolerances) Tj
+T*
+() Tj
+T*
+(Meta Ax 1.3.1 tunes LoRA for basketball and SMS spam, separately in FP16 mixed precision and FP32 with) Tj
+T*
+(TF32 disabled. Attention/cache have small discrete search spaces and remain exhaustively measured. The) Tj
+T*
+(completed earlier matrix is preserved unchanged.) Tj
+T*
+() Tj
+T*
+(## Ax budgets and selection) Tj
+T*
+() Tj
+T*
+(Two independent Ax experiments per task/precision:) Tj
+T*
+() Tj
+T*
+(1. 90 attempted screening trials, 1,200 sampled examples each. Sixteen Sobol initialization points) Tj
+T*
+(followed by model-based Bayesian proposals. Batch choices 4/8/16 divide the example budget exactly.) Tj
+T*
+(2. 25 attempted full-budget trials, 9,600 examples each. Warm-start by actually retraining the top nine) Tj
+T*
+(screening configurations at this budget, then let Ax propose the remaining configurations. Full-budget) Tj
+T*
+(batch choices include 32.) Tj
+T*
+() Tj
+T*
+(Search rank {2,4,8,16,32}, alpha/rank {1,2,4}, log LR [1e-4,1e-3], attention/all projection targets,) Tj
+T*
+(dropout [0,.1], weight decay [0,.1], and effective batch. Microbatch=min\(batch,8\). Length=128; padded) Tj
+T*
+(length is not task context. Objectives are validation NLL only. The two budgets are never pooled into one) Tj
+T*
+(surrogate. Failed/OOM trials consume attempts and are not treated as valid objective measurements. Trial) Tj
+T*
+(proposals, completed measurements, and Ax optimizer state are persisted.) Tj
+T*
+() Tj
+T*
+(Confirm the top three full-budget candidates at seeds 42/43/44. Freeze the winner by mean validation NLL) Tj
+T*
+(before test evaluation. Freeze the worst observed seed-42 full-budget candidate as the poor endpoint.) Tj
+T*
+(Retrain endpoint/full-control seeds as necessary. The inherited full-fine-tuning control has a smaller) Tj
+T*
+(prior search budget. This is an adaptive finite-budget search, not proof of global optimality. Earlier) Tj
+T*
+(selection/test splits are reused and are not fresh confirmation datasets.) Tj
+T*
+() Tj
+T*
+(Then run the original 24 serving workloads, 27 off/best/poor combinations, and four additional joint) Tj
+T*
+(serving selections. Off LoRA means the selected full-fine-tuning control. Attention/caching are serving) Tj
+T*
+(factors, not attention-training sweeps. Calibration: three timings and a separate prompt stream.) Tj
+T*
+(Confirmation: seven timings, three trained seeds. Natural task evaluation covers all states. SMS is a) Tj
+T*
+(single-label decision without decode cache reuse; its cache benefit comes from the separate serving) Tj
+T*
+(workloads.) Tj
+T*
+() Tj
+T*
+(## Numerical policy, fixed before Ax sees results) Tj
+T*
+() Tj
+T*
+(The earlier FP16 failures exposed differing rounding paths between eager and Triton. Eager FP16 is not) Tj
+T*
+(mathematical ground truth. This follow-up uses **FP64 attention on the identical quantized Q/K/V**, casts) Tj
+T*
+(its result to the operand dtype, and keeps the same model projection precision. It is an attention-) Tj
+T*
+(arithmetic reference, not an end-to-end FP64 model.) Tj
+T*
+() Tj
+T*
+(Three separate checks:) Tj
+T*
+() Tj
+T*
+(- Kernel forward: elementwise `abs\(error\) <= .005 + .01*abs\(FP64 reference\)` for FP16; FP32 retains) Tj
+T*
+(atol=rtol=3e-4. Gradient checks retain the previous separately disclosed preflight thresholds. Audit two) Tj
+T*
+(independent random seeds, all eight tile/warp choices, irregular prefill sizes, short/long decode) Tj
+T*
+(offsets, and operand scales .25/1/2. Deliberately corrupted outputs must fail.) Tj
+T*
+(- Whole-model prefill logits: finite FP16 outputs, relative L2 `norm\(error\)/max\(norm\(reference\),1\) <=) Tj
+T*
+(.005`, and scaled max error `max\(abs\(error\)\)/max\(max\(abs\(reference\)\),1\) <= .01`. These normalized norms) Tj
+T*
+(are deliberately not elementwise allclose. FP32 retains elementwise atol=rtol=3e-4. Also record the) Tj
+T*
+(original eager/logit 3e-4 gate separately.) Tj
+T*
+(- Serving outputs: exact complete greedy tokens must still match the same checkpoint's eager/no-cache) Tj
+T*
+(output. Numerical tolerance does not excuse changed tokens.) Tj
+T*
+() Tj
+T*
+(These are predeclared **engineering acceptance limits**, not universal error bounds, a standardized FP16) Tj
+T*
+(tolerance, or statistical guarantees. They are not estimated from the earlier errors and are not loosened) Tj
+T*
+(if an audit fails. Independent audit failure blocks expensive jobs. Kernel tests and full-model reference) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 1/2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2622 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(metrics are recorded so limits can be reviewed. Reference logits cover prefill; generated-token equality) Tj
+T*
+(covers the complete requested continuation.) Tj
+T*
+() Tj
+T*
+(## Task quality remains a separate requirement) Tj
+T*
+() Tj
+T*
+(For every serving state and trained seed, compare primary task metric and validation loss with that same) Tj
+T*
+(checkpoint's eager/no-cache state. All three seeds must have an absolute primary metric drop <=.01) Tj
+T*
+(\(basketball primary correctness or SMS spam F1\) and validation NLL increase <=.01. These descriptive) Tj
+T*
+(margins are not statistical noninferiority confidence intervals. Poor LoRA intentionally changes task) Tj
+T*
+(quality relative to best LoRA and is shown as a tradeoff, not called equivalent.) Tj
+T*
+() Tj
+T*
+(`NUMERICAL_GATES.csv` retains reference errors, exact tokens and legacy acceptance. `QUALITY_GATES.csv`) Tj
+T*
+(records paired per-state quality acceptance. `ELIGIBLE_COMPARISONS.csv` suppresses ratios when a state) Tj
+T*
+(fails either type of gate. Detailed inherited timing tables remain descriptive. The all-off model is) Tj
+T*
+(separately full-tuned, so a cross-checkpoint speed ratio alone does not establish equal quality.) Tj
+T*
+() Tj
+T*
+(## Reproducibility and launch) Tj
+T*
+() Tj
+T*
+(Install Ax into this directory's isolated `.venv`, reusing `/home/sashazli/env_pytorch_312` Torch) Tj
+T*
+(packages via a `.pth` file. Core package versions are frozen and verified by jobs. The existing Torch) Tj
+T*
+(environment is not modified. Launch snapshots all sources, datasets, frozen plans, numerical policy, and) Tj
+T*
+(version metadata. No submitted snapshots are edited.) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(.venv/bin/python -m unittest discover -s . -p 'test_*.py') Tj
+T*
+(.venv/bin/python submit.py --out runs/NEW_ID) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Stages: GPU numerical/API smoke -> Ax search -> endpoint preparation -> serving calibration -> frozen) Tj
+T*
+(selection -> confirmation -> natural-task quality -> reports. Account `isp`, academic A30 GPUs, studies) Tj
+T*
+(serial, at most two array tasks concurrently. Jobs are recorded immediately; never blindly repeat a) Tj
+T*
+(partial submission. Reports distinguish complete artifact coverage from numerical/task acceptance. A) Tj
+T*
+(failed gate blocks dependent work.) Tj
+T*
+() Tj
+T*
+(Official references: https://ax.dev/docs/tutorials/quickstart/ ; https://ax.dev/docs/recipes/experiment-) Tj
+T*
+(to-json/ ; https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html .) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 2/2) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000004934 00000 n 
+0000005060 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+7734
+%%EOF

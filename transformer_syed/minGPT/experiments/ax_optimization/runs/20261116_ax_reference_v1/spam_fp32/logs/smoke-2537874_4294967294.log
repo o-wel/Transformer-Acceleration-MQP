@@ -1,0 +1,27 @@
+number of parameters: 124.44M
+086b4e3ee39f23a4 1 7.937860774993896
+086b4e3ee39f23a4 2 7.919573526382447
+number of parameters: 124.44M
+f51e755797eb54ab 1 0.8525751963257789
+f51e755797eb54ab 2 0.4281411874294281
+number of parameters: 124.44M
+number of parameters: 124.44M
+/home/sashazli/env_pytorch_312/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "rank". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "scale". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "targets". Defaulting to `True`  since there are exactly two choices.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "batch". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+[INFO 11-18 21:45:30] ax.api.client: GenerationStrategy(name='Sobol+MBM:fast', nodes=[GenerationNode(name='Sobol', generator_specs=[GeneratorSpec(generator_enum=Sobol, generator_key_override=None)], transition_criteria=[MinTrials(transition_to='MBM'), MinTrials(transition_to='MBM')], suggested_experiment_status=ExperimentStatus.INITIALIZATION, pausing_criteria=[MaxTrialsAwaitingData(threshold=2)]), GenerationNode(name='MBM', generator_specs=[GeneratorSpec(generator_enum=BoTorch, generator_key_override=None)], transition_criteria=None, suggested_experiment_status=ExperimentStatus.OPTIMIZATION, pausing_criteria=None)]) chosen based on user input and problem structure.
+[INFO 11-18 21:45:30] ax.api.client: Generated new trial 0 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.000215, 'targets': 'attention', 'batch': 8, 'dropout': 0.01578, 'weight_decay': 0.055325} using GenerationNode Sobol.
+[INFO 11-18 21:45:30] ax.api.client: Trial 0 marked COMPLETED.
+[INFO 11-18 21:45:30] ax.api.client: Generated new trial 1 with parameters {'rank': 16, 'scale': 4.0, 'lr': 0.000786, 'targets': 'all', 'batch': 16, 'dropout': 0.052294, 'weight_decay': 0.030821} using GenerationNode Sobol.
+[INFO 11-18 21:45:30] ax.api.client: Trial 1 marked COMPLETED.
+[INFO 11-18 21:45:33] ax.api.client: Generated new trial 2 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.0001, 'targets': 'attention', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.086842} using GenerationNode MBM.
+[INFO 11-18 21:45:33] ax.api.client: Trial 2 marked COMPLETED.
+[INFO 11-18 21:45:36] ax.api.client: Generated new trial 3 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.000384, 'targets': 'attention', 'batch': 8, 'dropout': 0.027584, 'weight_decay': 0.030946} using GenerationNode MBM.
+[INFO 11-18 21:45:36] ax.api.client: Trial 3 marked COMPLETED.

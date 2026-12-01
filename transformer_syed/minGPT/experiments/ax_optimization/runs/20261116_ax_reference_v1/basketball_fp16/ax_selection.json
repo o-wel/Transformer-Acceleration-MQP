@@ -1,0 +1,97 @@
+{
+  "frozen_before_test": true,
+  "configs": {
+    "off": {
+      "method": "full",
+      "rank": 32,
+      "scale": 2.0,
+      "lr": 0.0001,
+      "targets": "all",
+      "dropout": 0.1,
+      "weight_decay": 0.0,
+      "batch": 4,
+      "microbatch": 4,
+      "length": 128
+    },
+    "best": {
+      "method": "lora",
+      "rank": 32,
+      "scale": 4.0,
+      "lr": 0.0001603936732109641,
+      "targets": "attention",
+      "dropout": 0.1,
+      "weight_decay": 0.0,
+      "batch": 4,
+      "microbatch": 4,
+      "length": 128
+    },
+    "poor": {
+      "method": "lora",
+      "rank": 8,
+      "scale": 4.0,
+      "lr": 0.00030356084304867284,
+      "targets": "all",
+      "dropout": 0.1,
+      "weight_decay": 0.0,
+      "batch": 16,
+      "microbatch": 8,
+      "length": 128
+    }
+  },
+  "confirmed_finalists": [
+    {
+      "config": {
+        "method": "lora",
+        "rank": 32,
+        "scale": 4.0,
+        "lr": 0.0001603936732109641,
+        "targets": "attention",
+        "dropout": 0.1,
+        "weight_decay": 0.0,
+        "batch": 4,
+        "microbatch": 4,
+        "length": 128
+      },
+      "mean_validation_nll": 0.0019472114586808697,
+      "sd_validation_nll": 0.002536797415388458
+    },
+    {
+      "config": {
+        "method": "lora",
+        "rank": 16,
+        "scale": 4.0,
+        "lr": 0.00028652280958496525,
+        "targets": "attention",
+        "dropout": 0.1,
+        "weight_decay": 0.0,
+        "batch": 4,
+        "microbatch": 4,
+        "length": 128
+      },
+      "mean_validation_nll": 0.007872387647381802,
+      "sd_validation_nll": 0.013495358379308642
+    },
+    {
+      "config": {
+        "method": "lora",
+        "rank": 16,
+        "scale": 4.0,
+        "lr": 0.00022812019441150648,
+        "targets": "attention",
+        "dropout": 0.08886614241798318,
+        "weight_decay": 0.0,
+        "batch": 4,
+        "microbatch": 4,
+        "length": 128
+      },
+      "mean_validation_nll": 0.013424100419836526,
+      "sd_validation_nll": 0.011771419704210494
+    }
+  ],
+  "poor_selection": "Worst observed seed-42 full-budget NLL",
+  "search_budget": {
+    "screen": 90,
+    "full": 25
+  },
+  "note": "Continuous regularization and log learning-rate search; padded sequence length fixed at 128"
+}

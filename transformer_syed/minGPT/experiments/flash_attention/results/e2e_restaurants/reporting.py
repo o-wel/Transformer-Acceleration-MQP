@@ -21,9 +21,10 @@ def build(out):
         validation_nll=r['validation_nll'],median_step_ms=r['median_step_ms'],training_update_seconds=sum(r['step_ms'])/1000,
         trajectory_wall_seconds=r['elapsed_seconds'],peak_training_bytes=r['peak_training_bytes'],selected_step=r['selected_step']) for r in done]
     dump(out/'TRIALS.csv',flat)
+    ax=(out/'ax_screen.json').exists() or ((out/'search_plan.json').exists() and json.loads((out/'search_plan.json').read_text()).get('search_method')=='Ax')
     lines=['# E2E restaurant generation: '+out.name,'Status: '+status['status'],'',
         'Contribution: measured integration of LoRA, a local FA1-derived prototype and KV caching; no new algorithm is claimed.',
-        'Best/poor means observed within a staged finite search. Equal example budgets do not imply equal updates.',
+        ('Best/poor means observed within a warm-started Ax Bayesian search.' if ax else 'Best/poor means observed within a staged finite search.')+' Equal example budgets do not imply equal updates.',
         'FP32 precedes FP16; FP16 starts only after successful completion of the FP32 report gate.',
         'FP16 means autocast with FP32 master parameters/gradients/AdamW state and stable reductions. TF32 is disabled in both policies.',
         'Search selects by validation token NLL. Semantic slot accuracy is a separate measured generation objective.',
@@ -32,6 +33,8 @@ def build(out):
         'Human audits are exported but remain UNREVIEWED until independently annotated. Fluency is not established by slot accuracy.',
         'Full fine-tuning has fewer search candidates; method-only superiority is not established.',
         '', '## Training hyperparameter sensitivity']
+    if ax:
+        lines += ['Ax uses 90 grid initialization trials plus 30 model-based screening attempts; nine finalists retrained at full budget plus 16 model-based full-budget attempts. Budgets use separate surrogates. Imported grid points were not proposed by Ax.', 'Microbatch and padded length are measured separately after selection; AdamW remains fixed.']
     for budget in [1200,9600]:
         rr=[r for r in flat if r['method']=='lora' and r['seed']==42 and r['examples']==budget]
         if rr:
@@ -43,7 +46,7 @@ def build(out):
     groups=defaultdict(list)
     for r in flat:
         if r['method']=='lora' and r['examples']==1200 and r['seed']==42:
-            key=(r['rank'],r['scale'],r['targets'],r['gpu'],r['sample_sha256'])
+            key=(r['rank'],r['scale'],r['targets'],r['gpu'],r['sample_sha256'],r['dropout'],r['weight_decay'],r['batch'],r['microbatch'],r['length'])
             groups[key].append(r)
     lr=[]
     for key,rr in sorted(groups.items()):
@@ -57,6 +60,7 @@ def build(out):
         'Best-rate frequencies: '+json.dumps(dict(Counter(str(r['best_lr']) for r in lr))),
         'These screening contrasts fix rank, scale, target projections, seed, GPU class, example budget and sample stream. One seed and checkpoint selection limit causal/generalization claims. AdamW itself is held fixed.']
     else:lines+=['Awaiting complete matched three-rate groups. No learning-rate conclusion yet.']
+    interactions=[]
     frontier=[]
     for method in ['lora','full']:
         rr=[r for r in flat if r['method']==method and r['seed']==42 and r['examples']==9600]
@@ -74,7 +78,7 @@ def build(out):
         for relative in [0.,.1,.25]:
             candidates=[r for r in rr if r['validation_nll']<=minimum*(1+relative)+1e-12]
             for objective in ['training_update_seconds','peak_training_bytes']:
-                b=min(candidates,key=lambda r:r[objective]);profiles.append(dict(method=method,relative_nll_allowance=relative,objective=objective,**b))
+                b=min(candidates,key=lambda r:r[objective]);profiles.append(dict(relative_nll_allowance=relative,objective=objective,**b))
     dump(out/'PRIORITY_PROFILES.csv',profiles)
     lines += ['PRIORITY_PROFILES.csv gives fastest-compute and lowest-memory candidates under 0%, 10%, or 25% relative validation-NLL allowances. These are illustrative NLL constraints, not established acceptable semantic-quality losses.']
     if (out/'plan.json').exists():
@@ -103,7 +107,12 @@ def build(out):
         random.Random(20261116).shuffle(audit);dump(out/'HUMAN_AUDIT_BLINDED.csv',audit)
         existing=(out/'PERFORMANCE_REVIEW.md').read_text()
         lines += ['', '## Full integration matrix',existing]
+    figures=[]
+    if status['status']=='COMPLETE':
+        from plots import build as figures_build
+        figures=figures_build(out,flat,lr,interactions)
+        lines+=['', '## Measured sensitivity figures']+['![Measured sensitivity]('+f+')' for f in figures]
     text='\n'.join(lines)+'\n'
     (out/'PERFORMANCE_REVIEW.md').write_text(text)
-    (out/'PERFORMANCE_REVIEW.html').write_text('<!doctype html><meta charset="utf-8"><title>E2E performance review</title><pre>'+html.escape(text)+'</pre>')
+    (out/'PERFORMANCE_REVIEW.html').write_text('<!doctype html><meta charset="utf-8"><title>E2E performance review</title><pre>'+html.escape(text)+'</pre>'+''.join('<img style="max-width:100%" src="'+f+'">' for f in figures))
     base.pdf(out/'PERFORMANCE_REVIEW.pdf',lines)

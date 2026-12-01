@@ -81,17 +81,6 @@ def model_hash(model, frozen=False):
     return h.hexdigest()
 
 
-def legacy_data_path(split):
-    return ROOT / (f'experiments/sports/{split}.jsonl' if TASK == 'basketball' else f'experiments/sms_spam/data/{split}.jsonl')
-
-
-def legacy_data(length, split):
-    if TASK == 'basketball':
-        return encode(load_rows(data_path(split)), tokenizer, length)
-    import spam_task
-    return spam_task.encode(load_rows(data_path(split)), tokenizer, length, torch)
-
-
 def data_path(split):
     return HERE / 'data' / f'{split}.jsonl'
 
@@ -297,92 +286,6 @@ def configure_attention(mode, bm=16, bn=32, warps=4):
     original.tiled_attention_fp32 = checked
 
 
-def systems(out, shard):
-    from experiments.kv_cache.benchmark import timed_generate
-    from experiments.sports.scoring import score, aggregate
-    import cache as static_cache
-    selection = stage_results(out, 'selection')
-    assert selection['frozen_before_test']
-    rows = []
-    # Keep diagnostic timings even when strict parity fails; never label these quality-preserving.
-    for method, c in [('full', selection['full_control']), ('lora', selection['winner'])]:
-        model = selected_model(out, c, 42)
-        before = model_hash(model)
-        for batch, length, generated in itertools.product([[1,4,8][shard]], [32, 128, 512, 896], [32, 64]):
-            static_cache.enable(model,False)
-            prompt = torch.randint(0, 50257, (batch, length), generator=torch.Generator().manual_seed(123)).cuda()
-            with torch.inference_mode():
-                model.set_attention_backend('eager')
-                reference_logits = model(prompt, last_token_only=True)[0]
-                reference, _ = timed_generate(model, prompt, generated, False)
-            cases = [('eager',16,32,4), ('hybrid',16,32,4)]
-            cases += [('fa1',bm,bn,w) for bm,bn,w in itertools.product([16,32],[32,64],[4,8])]
-            for mode, bm, bn, warps in cases:
-                configure_attention(mode,bm,bn,warps)
-                model.set_attention_backend('eager' if mode == 'eager' else 'tiled_fp32')
-                for cache_mode in ['off', 'dynamic', 'static']:
-                    cached=cache_mode!='off'
-                    static_cache.enable(model,cache_mode=='static')
-                    cell = dict(method=method, task=TASK, precision=PRECISION, gpu=torch.cuda.get_device_name(),batch=batch,prompt_tokens=length,new_tokens=generated,
-                                backend=mode,bm=bm,bn=bn,warps=warps,cached=cached,cache_mode=cache_mode,samples=[])
-                    try:
-                        with torch.inference_mode():
-                            got = model(prompt,last_token_only=True)[0]
-                            try:
-                                torch.testing.assert_close(got,reference_logits,rtol=3e-4,atol=3e-4)
-                                cell['logits_pass'] = True
-                            except AssertionError as error:
-                                cell.update(logits_pass=False, logit_error=str(error))
-                            cell['tokens_equal'] = True
-                            cell['max_abs_logit_error'] = float((got-reference_logits).abs().max())
-                            for repeat in range(9):
-                                output, measure = timed_generate(model,prompt,generated,cached)
-                                cell['tokens_equal'] &= bool(torch.equal(output,reference))
-                                if repeat >= 2:
-                                    measure['static_capacity_bytes']=static_cache.allocated_bytes(model)
-                                    cell['samples'].append(measure)
-                        cell['wall_ms'] = statistics.median(s['wall_ms'] for s in cell['samples'])
-                        cell['dtype_audit'] = model._dtype_audit.copy()
-                        cell['status'] = 'ok' if cell['logits_pass'] and cell['tokens_equal'] else 'parity_failed'
-                    except AssertionError as error:
-                        cell.update(status='parity_failed', error=str(error), samples=[])
-                    except torch.cuda.OutOfMemoryError:
-                        cell.update(status='oom',samples=[])
-                        torch.cuda.empty_cache()
-                    rows.append(cell)
-                    write(out/f'systems-{shard}.json', rows)
-        static_cache.enable(model,False)
-        assert before == model_hash(model)
-        # Held-out test is opened only after validation selection is persisted.
-        model.set_attention_backend('eager')
-        quality = []
-        for seed in ([42,43,44] if shard==0 else []):
-            if seed != 42:
-                del model
-                gc.collect(); torch.cuda.empty_cache()
-                model = selected_model(out,c,seed)
-            if TASK == 'spam':
-                import spam_task
-                metrics, outputs = spam_task.evaluate(model, load_rows(data_path('test')), tokenizer, torch)
-                quality.append(dict(seed=seed, metrics=metrics, outputs=outputs))
-                write(out/f'{method}-test.json', quality)
-                continue
-            outputs = []
-            with torch.inference_mode():
-                for i, q in enumerate(load_rows(ROOT/'experiments/sports/test.jsonl')):
-                    ids = tokenizer.encode(f"User: {q['question']}\nAssistant:")
-                    x = torch.tensor([ids],device='cuda')
-                    seq = model.generate(x,40,use_cache=True)[0,len(ids):].tolist()
-                    if tokenizer.eos_token_id in seq:
-                        seq = seq[:seq.index(tokenizer.eos_token_id)]
-                    text = tokenizer.decode(seq,skip_special_tokens=True).split('\nUser:')[0].strip()
-                    outputs.append(dict(index=i,text=text,tokens=seq,scores=score(q,text)))
-            quality.append(dict(seed=seed,metrics=aggregate(outputs),outputs=outputs))
-            write(out/f'{method}-test.json',quality)
-        del model
-        gc.collect(); torch.cuda.empty_cache()
-
-
 def report(out):
     results = [json.loads(p.read_text()) for p in (out/'trials').glob('*/result.json')]
     completed = [r for r in results if r.get('complete')]
@@ -420,42 +323,4 @@ def report(out):
         ax.legend();fig.tight_layout();fig.savefig(out/'quality_cost.png',dpi=180);plt.close(fig)
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['plan','screen','refine','regularize','batch','confirm','systems','report','smoke'])
-    p.add_argument('--out',type=Path,default=HERE/'run_fp16_basketball')
-    p.add_argument('--shard',type=int,choices=range(3),default=0)
-    p.add_argument('--task', choices=['basketball','spam'], default='basketball')
-    p.add_argument('--precision', choices=['fp16','fp32'], default='fp16')
-    args=p.parse_args()
-    global TASK, PRECISION
-    TASK, PRECISION = args.task, args.precision
-    out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    if args.stage=='plan':
-        write(out/'plan.json',dict(core_grid=grid(),screen_examples=1200,full_examples=9600,seeds=[42,43,44],
-              stages=['screen x3 shards','refine top9','regularize 3x3','batch/accumulation/length','confirm top3 and full controls','systems'],
-              dtype=PRECISION,task=TASK,master_dtype='float32',tf32=False,test_selection=False,search_is_global_optimum=False))
-        return
-    if args.stage=='report':
-        report(out);return
-    setup()
-    sources = [ROOT/'sports_experiment.py', HERE/'preflight.py', ROOT/'experiments/sms_spam/experiment.py', ROOT/'experiments/sports/scoring.py', HERE/'precision.py', HERE/'spam_task.py', Path(__file__),HERE/'attention.py',HERE/'cache.py',ROOT/'mingpt/model.py',ROOT/'lora_experiment.py',ROOT/'experiments/kv_cache/benchmark.py']
-    hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}
-    manifest=out/'source_hashes.json'
-    if manifest.exists() and json.loads(manifest.read_text()) != hashes:
-        raise RuntimeError('Source changed during study; use a new output directory')
-    if not manifest.exists():
-        write(manifest,hashes)
-        write(out/'data_hashes.json',{s:hashlib.sha256((data_path(s)).read_bytes()).hexdigest() for s in ['train','validation','test']})
-    else:
-        current={s:hashlib.sha256((data_path(s)).read_bytes()).hexdigest() for s in ['train','validation','test']}
-        assert current==json.loads((out/'data_hashes.json').read_text()), 'Dataset changed during study'
-    if args.stage=='smoke':
-        import preflight
-        preflight.run(sys.modules[__name__], out)
-    elif args.stage=='systems':systems(out,args.shard)
-    else:train_stage(out,args.stage,args.shard)
-    if args.stage not in ['screen','systems']:report(out)
-
-
-if __name__=='__main__':main()
+# Execute stages through runner.py.

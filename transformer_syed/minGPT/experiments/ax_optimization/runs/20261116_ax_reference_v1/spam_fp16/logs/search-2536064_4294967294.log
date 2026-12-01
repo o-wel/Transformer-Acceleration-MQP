@@ -1,0 +1,1030 @@
+/home/sashazli/env_pytorch_312/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "rank". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "scale". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "targets". Defaulting to `True`  since there are exactly two choices.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "batch". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+[INFO 11-18 14:55:29] ax.api.client: GenerationStrategy(name='Sobol+MBM:fast', nodes=[GenerationNode(name='Sobol', generator_specs=[GeneratorSpec(generator_enum=Sobol, generator_key_override=None)], transition_criteria=[MinTrials(transition_to='MBM'), MinTrials(transition_to='MBM')], suggested_experiment_status=ExperimentStatus.INITIALIZATION, pausing_criteria=[MaxTrialsAwaitingData(threshold=16)]), GenerationNode(name='MBM', generator_specs=[GeneratorSpec(generator_enum=BoTorch, generator_key_override=None)], transition_criteria=None, suggested_experiment_status=ExperimentStatus.OPTIMIZATION, pausing_criteria=None)]) chosen based on user input and problem structure.
+[INFO 11-18 14:55:29] ax.api.client: Generated new trial 0 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.000215, 'targets': 'attention', 'batch': 8, 'dropout': 0.01578, 'weight_decay': 0.055325} using GenerationNode Sobol.
+number of parameters: 124.44M
+84275f33394b5a48 37 2.354954833984375
+84275f33394b5a48 74 0.7144073963165283
+84275f33394b5a48 111 0.45620954513549805
+84275f33394b5a48 148 0.385283317565918
+84275f33394b5a48 150 0.3997209548950195
+[INFO 11-18 14:55:48] ax.api.client: Trial 0 marked COMPLETED.
+AX screen 1 90 0.385283317565918
+[INFO 11-18 14:55:48] ax.api.client: Generated new trial 1 with parameters {'rank': 16, 'scale': 4.0, 'lr': 0.000786, 'targets': 'all', 'batch': 8, 'dropout': 0.052294, 'weight_decay': 0.030821} using GenerationNode Sobol.
+number of parameters: 124.44M
+dc43a4e019b2e820 37 0.3432905176281929
+dc43a4e019b2e820 74 0.15799214839935302
+dc43a4e019b2e820 111 0.20964392572641372
+dc43a4e019b2e820 148 0.32006639838218687
+dc43a4e019b2e820 150 0.3179030054807663
+[INFO 11-18 14:56:07] ax.api.client: Trial 1 marked COMPLETED.
+AX screen 2 90 0.15799214839935302
+[INFO 11-18 14:56:07] ax.api.client: Generated new trial 2 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000106, 'targets': 'attention', 'batch': 16, 'dropout': 0.075277, 'weight_decay': 0.098179} using GenerationNode Sobol.
+number of parameters: 124.44M
+8d7de99b0667b7e1 18 3.39008544921875
+8d7de99b0667b7e1 36 0.8222204971313477
+8d7de99b0667b7e1 54 0.45951534271240235
+8d7de99b0667b7e1 72 0.3804649543762207
+8d7de99b0667b7e1 75 0.3977804946899414
+[INFO 11-18 14:56:25] ax.api.client: Trial 2 marked COMPLETED.
+AX screen 3 90 0.3804649543762207
+[INFO 11-18 14:56:25] ax.api.client: Generated new trial 3 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000518, 'targets': 'all', 'batch': 4, 'dropout': 0.042601, 'weight_decay': 0.021901} using GenerationNode Sobol.
+number of parameters: 124.44M
+db7e7c03106ee982 75 0.17790378928184508
+db7e7c03106ee982 150 0.08988946825265884
+db7e7c03106ee982 225 0.2595727983117104
+db7e7c03106ee982 300 0.12811137288808822
+[INFO 11-18 14:56:54] ax.api.client: Trial 3 marked COMPLETED.
+AX screen 4 90 0.08988946825265884
+[INFO 11-18 14:56:54] ax.api.client: Generated new trial 4 with parameters {'rank': 4, 'scale': 1.0, 'lr': 0.000716, 'targets': 'all', 'batch': 4, 'dropout': 0.000376, 'weight_decay': 0.081625} using GenerationNode Sobol.
+number of parameters: 124.44M
+447a85a789952654 75 0.39499895095825194
+447a85a789952654 150 0.10673765242099761
+447a85a789952654 225 0.07922521829605103
+447a85a789952654 300 0.09767332315444946
+[INFO 11-18 14:57:23] ax.api.client: Trial 4 marked COMPLETED.
+AX screen 5 90 0.07922521829605103
+[INFO 11-18 14:57:23] ax.api.client: Generated new trial 5 with parameters {'rank': 32, 'scale': 2.0, 'lr': 0.000262, 'targets': 'attention', 'batch': 16, 'dropout': 0.067695, 'weight_decay': 0.007695} using GenerationNode Sobol.
+number of parameters: 124.44M
+49bc939bc5dcfdc0 18 0.38467998504638673
+49bc939bc5dcfdc0 36 0.2777175140380859
+49bc939bc5dcfdc0 54 0.284033836722374
+49bc939bc5dcfdc0 72 0.1035731354355812
+49bc939bc5dcfdc0 75 0.17432453662157057
+[INFO 11-18 14:57:41] ax.api.client: Trial 5 marked COMPLETED.
+AX screen 6 90 0.1035731354355812
+[INFO 11-18 14:57:41] ax.api.client: Generated new trial 6 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000343, 'targets': 'all', 'batch': 8, 'dropout': 0.090684, 'weight_decay': 0.064847} using GenerationNode Sobol.
+number of parameters: 124.44M
+1bf12630c5faeb90 37 0.394138069152832
+1bf12630c5faeb90 74 0.37341579735279085
+1bf12630c5faeb90 111 0.059855283200740815
+1bf12630c5faeb90 148 0.062207314968109134
+1bf12630c5faeb90 150 0.10548275232315063
+[INFO 11-18 14:58:01] ax.api.client: Trial 6 marked COMPLETED.
+AX screen 7 90 0.059855283200740815
+[INFO 11-18 14:58:01] ax.api.client: Generated new trial 7 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000167, 'targets': 'attention', 'batch': 4, 'dropout': 0.027191, 'weight_decay': 0.039558} using GenerationNode Sobol.
+number of parameters: 124.44M
+c94e01bdaa858dec 75 0.6311006498336792
+c94e01bdaa858dec 150 0.3641464567184448
+c94e01bdaa858dec 225 0.34402182906866074
+c94e01bdaa858dec 300 0.16366935163736343
+[INFO 11-18 14:58:27] ax.api.client: Trial 7 marked COMPLETED.
+AX screen 8 90 0.16366935163736343
+[INFO 11-18 14:58:28] ax.api.client: Generated new trial 8 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.000389, 'targets': 'attention', 'batch': 16, 'dropout': 0.04955, 'weight_decay': 0.07778} using GenerationNode Sobol.
+number of parameters: 124.44M
+957f1dd3821d35f3 18 3.33177734375
+957f1dd3821d35f3 36 0.8249771118164062
+957f1dd3821d35f3 54 0.41551292419433594
+957f1dd3821d35f3 72 0.36375831604003905
+957f1dd3821d35f3 75 0.3689324378967285
+[INFO 11-18 14:58:45] ax.api.client: Trial 8 marked COMPLETED.
+AX screen 9 90 0.36375831604003905
+[INFO 11-18 14:58:45] ax.api.client: Generated new trial 9 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000142, 'targets': 'all', 'batch': 8, 'dropout': 0.082572, 'weight_decay': 0.001698} using GenerationNode Sobol.
+number of parameters: 124.44M
+e6cb4a0d9e3af91c 37 0.6056004571914673
+e6cb4a0d9e3af91c 74 0.3066907119750977
+e6cb4a0d9e3af91c 111 0.19929386854171752
+e6cb4a0d9e3af91c 148 0.09300487667322159
+e6cb4a0d9e3af91c 150 0.11971450805664062
+[INFO 11-18 14:59:06] ax.api.client: Trial 9 marked COMPLETED.
+AX screen 10 90 0.09300487667322159
+[INFO 11-18 14:59:06] ax.api.client: Generated new trial 10 with parameters {'rank': 32, 'scale': 2.0, 'lr': 0.000588, 'targets': 'attention', 'batch': 4, 'dropout': 0.058606, 'weight_decay': 0.069498} using GenerationNode Sobol.
+number of parameters: 124.44M
+5c29a86a6d5503fb 75 0.18133668780326842
+5c29a86a6d5503fb 150 0.09225062429904937
+5c29a86a6d5503fb 225 0.11606867104768753
+5c29a86a6d5503fb 300 0.25249073714017867
+[INFO 11-18 14:59:32] ax.api.client: Trial 10 marked COMPLETED.
+AX screen 11 90 0.09225062429904937
+[INFO 11-18 14:59:33] ax.api.client: Generated new trial 11 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000286, 'targets': 'all', 'batch': 16, 'dropout': 0.023319, 'weight_decay': 0.044798} using GenerationNode Sobol.
+number of parameters: 124.44M
+3a3cf57de6b17d59 18 0.5712849807739258
+3a3cf57de6b17d59 36 0.3352678680419922
+3a3cf57de6b17d59 54 0.2084481370449066
+3a3cf57de6b17d59 72 0.10001743257045746
+3a3cf57de6b17d59 75 0.06447227537631989
+[INFO 11-18 14:59:52] ax.api.client: Trial 11 marked COMPLETED.
+AX screen 12 90 0.06447227537631989
+[INFO 11-18 14:59:52] ax.api.client: Generated new trial 12 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000125, 'targets': 'all', 'batch': 16, 'dropout': 0.03371, 'weight_decay': 0.06027} using GenerationNode Sobol.
+number of parameters: 124.44M
+9d2a042249af3521 18 0.7980193328857422
+9d2a042249af3521 36 0.3967844009399414
+9d2a042249af3521 54 0.4212303924560547
+9d2a042249af3521 72 0.2605078887939453
+9d2a042249af3521 75 0.3332521057128906
+[INFO 11-18 15:00:12] ax.api.client: Trial 12 marked COMPLETED.
+AX screen 13 90 0.2605078887939453
+[INFO 11-18 15:00:12] ax.api.client: Generated new trial 13 with parameters {'rank': 32, 'scale': 4.0, 'lr': 0.000456, 'targets': 'attention', 'batch': 4, 'dropout': 0.098415, 'weight_decay': 0.034786} using GenerationNode Sobol.
+number of parameters: 124.44M
+08bd1044cedb7ca7 75 0.18376200169324874
+08bd1044cedb7ca7 150 0.18109079778194428
+08bd1044cedb7ca7 225 0.18546288162469865
+08bd1044cedb7ca7 300 0.15305549949407576
+[INFO 11-18 15:00:39] ax.api.client: Trial 13 marked COMPLETED.
+AX screen 14 90 0.15305549949407576
+[INFO 11-18 15:00:39] ax.api.client: Generated new trial 14 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000197, 'targets': 'all', 'batch': 4, 'dropout': 0.074456, 'weight_decay': 0.092477} using GenerationNode Sobol.
+number of parameters: 124.44M
+6e6d69757c1c2b2b 75 0.48860256671905516
+6e6d69757c1c2b2b 150 0.10168137639760971
+6e6d69757c1c2b2b 225 0.12345353215932846
+6e6d69757c1c2b2b 300 0.11923032701015472
+[INFO 11-18 15:01:08] ax.api.client: Trial 14 marked COMPLETED.
+AX screen 15 90 0.10168137639760971
+[INFO 11-18 15:01:08] ax.api.client: Generated new trial 15 with parameters {'rank': 2, 'scale': 2.0, 'lr': 0.000956, 'targets': 'attention', 'batch': 8, 'dropout': 0.007473, 'weight_decay': 0.018742} using GenerationNode Sobol.
+number of parameters: 124.44M
+ea51c5297ee54e64 37 0.4209379005432129
+ea51c5297ee54e64 74 0.5163628470897674
+ea51c5297ee54e64 111 0.11432292997837067
+ea51c5297ee54e64 148 0.06933360576629638
+ea51c5297ee54e64 150 0.08141020476818085
+[INFO 11-18 15:01:26] ax.api.client: Trial 15 marked COMPLETED.
+AX screen 16 90 0.06933360576629638
+[INFO 11-18 15:01:28] ax.api.client: Generated new trial 16 with parameters {'rank': 2, 'scale': 4.0, 'lr': 0.0001, 'targets': 'all', 'batch': 4, 'dropout': 0.007942, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+33cd500821864f69 75 0.8377459585666657
+33cd500821864f69 150 0.43428433418273926
+33cd500821864f69 225 0.4384970656037331
+33cd500821864f69 300 0.36393039792776105
+[INFO 11-18 15:01:57] ax.api.client: Trial 16 marked COMPLETED.
+AX screen 17 90 0.36393039792776105
+[INFO 11-18 15:02:00] ax.api.client: Generated new trial 17 with parameters {'rank': 16, 'scale': 2.0, 'lr': 0.000282, 'targets': 'all', 'batch': 4, 'dropout': 0.075713, 'weight_decay': 0.021779} using GenerationNode MBM.
+number of parameters: 124.44M
+ec33ce7cc88c7183 75 0.4565889048576355
+ec33ce7cc88c7183 150 0.08035991728305816
+ec33ce7cc88c7183 225 0.1242668154835701
+ec33ce7cc88c7183 300 0.10084211021661758
+[INFO 11-18 15:02:29] ax.api.client: Trial 17 marked COMPLETED.
+AX screen 18 90 0.08035991728305816
+[INFO 11-18 15:02:32] ax.api.client: Generated new trial 18 with parameters {'rank': 2, 'scale': 4.0, 'lr': 0.000314, 'targets': 'all', 'batch': 16, 'dropout': 0.076563, 'weight_decay': 0.089925} using GenerationNode MBM.
+number of parameters: 124.44M
+c0b70a68575c0f3a 18 0.7348144173622131
+c0b70a68575c0f3a 36 0.42670231342315673
+c0b70a68575c0f3a 54 0.5331364977359772
+c0b70a68575c0f3a 72 0.27874005436897276
+c0b70a68575c0f3a 75 0.3426805591583252
+[INFO 11-18 15:02:52] ax.api.client: Trial 18 marked COMPLETED.
+AX screen 19 90 0.27874005436897276
+[INFO 11-18 15:02:54] ax.api.client: Generated new trial 19 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000556, 'targets': 'all', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.015851} using GenerationNode MBM.
+number of parameters: 124.44M
+5ed69d1501fa6769 37 0.4748119497299194
+5ed69d1501fa6769 74 0.07092430591583251
+5ed69d1501fa6769 111 0.055682882964611054
+5ed69d1501fa6769 148 0.06235438078641892
+5ed69d1501fa6769 150 0.06854336321353913
+[INFO 11-18 15:03:14] ax.api.client: Trial 19 marked COMPLETED.
+AX screen 20 90 0.055682882964611054
+[INFO 11-18 15:03:16] ax.api.client: Generated new trial 20 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000288, 'targets': 'all', 'batch': 16, 'dropout': 0.064767, 'weight_decay': 0.017573} using GenerationNode MBM.
+number of parameters: 124.44M
+3ca5b9faeb41a0db 18 0.32753337860107423
+3ca5b9faeb41a0db 36 0.39938361883163453
+3ca5b9faeb41a0db 54 0.06682759135961533
+3ca5b9faeb41a0db 72 0.06186960339546203
+3ca5b9faeb41a0db 75 0.06817031621932984
+[INFO 11-18 15:03:36] ax.api.client: Trial 20 marked COMPLETED.
+AX screen 21 90 0.06186960339546203
+[INFO 11-18 15:03:38] ax.api.client: Generated new trial 21 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000281, 'targets': 'all', 'batch': 4, 'dropout': 0.034246, 'weight_decay': 0.014822} using GenerationNode MBM.
+number of parameters: 124.44M
+1e4d5ba08214a629 75 0.47185933113098144
+1e4d5ba08214a629 150 0.08659409940242767
+1e4d5ba08214a629 225 0.10249203443527222
+1e4d5ba08214a629 300 0.09911707758903504
+[INFO 11-18 15:04:07] ax.api.client: Trial 21 marked COMPLETED.
+AX screen 22 90 0.08659409940242767
+[INFO 11-18 15:04:10] ax.api.client: Generated new trial 22 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000503, 'targets': 'all', 'batch': 4, 'dropout': 0.012287, 'weight_decay': 0.067516} using GenerationNode MBM.
+number of parameters: 124.44M
+86c05cd30e8fe030 75 0.3450023245811462
+86c05cd30e8fe030 150 0.10091559141874314
+86c05cd30e8fe030 225 0.12842792212963106
+86c05cd30e8fe030 300 0.15252315431833266
+[INFO 11-18 15:04:39] ax.api.client: Trial 22 marked COMPLETED.
+AX screen 23 90 0.10091559141874314
+[INFO 11-18 15:04:41] ax.api.client: Generated new trial 23 with parameters {'rank': 4, 'scale': 2.0, 'lr': 0.001, 'targets': 'attention', 'batch': 4, 'dropout': 0.013771, 'weight_decay': 0.004685} using GenerationNode MBM.
+number of parameters: 124.44M
+9780559ec714e588 75 0.42051631689071656
+9780559ec714e588 150 0.06386468529701234
+9780559ec714e588 225 0.10183708757162094
+9780559ec714e588 300 0.1309426271915436
+[INFO 11-18 15:05:08] ax.api.client: Trial 23 marked COMPLETED.
+AX screen 24 90 0.06386468529701234
+[INFO 11-18 15:05:10] ax.api.client: Generated new trial 24 with parameters {'rank': 2, 'scale': 4.0, 'lr': 0.001, 'targets': 'all', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.019963} using GenerationNode MBM.
+number of parameters: 124.44M
+fd8c6d02e55a2e43 75 0.20597933769226073
+fd8c6d02e55a2e43 150 0.14714517652988435
+fd8c6d02e55a2e43 225 0.32686405420303344
+fd8c6d02e55a2e43 300 0.4007860341668129
+[INFO 11-18 15:05:39] ax.api.client: Trial 24 marked COMPLETED.
+AX screen 25 90 0.14714517652988435
+[INFO 11-18 15:05:42] ax.api.client: Generated new trial 25 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000232, 'targets': 'all', 'batch': 4, 'dropout': 0.094239, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+59082914b7c73763 75 0.5361183261871338
+59082914b7c73763 150 0.08170008093118668
+59082914b7c73763 225 0.09918558299541473
+59082914b7c73763 300 0.12283765941858292
+[INFO 11-18 15:06:11] ax.api.client: Trial 25 marked COMPLETED.
+AX screen 26 90 0.08170008093118668
+[INFO 11-18 15:06:13] ax.api.client: Generated new trial 26 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000391, 'targets': 'all', 'batch': 16, 'dropout': 0.081412, 'weight_decay': 0.006355} using GenerationNode MBM.
+number of parameters: 124.44M
+6d1f2879b72473fc 18 0.41679428100585936
+6d1f2879b72473fc 36 0.4280522894859314
+6d1f2879b72473fc 54 0.08053511917591095
+6d1f2879b72473fc 72 0.057553105652332306
+6d1f2879b72473fc 75 0.06670820623636246
+[INFO 11-18 15:06:33] ax.api.client: Trial 26 marked COMPLETED.
+AX screen 27 90 0.057553105652332306
+[INFO 11-18 15:06:35] ax.api.client: Generated new trial 27 with parameters {'rank': 4, 'scale': 1.0, 'lr': 0.001, 'targets': 'attention', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.033401} using GenerationNode MBM.
+number of parameters: 124.44M
+03634dc3b5f77711 37 0.550271098613739
+03634dc3b5f77711 74 0.30549047619104386
+03634dc3b5f77711 111 0.09302388966083526
+03634dc3b5f77711 148 0.08968205362558365
+03634dc3b5f77711 150 0.09619545042514802
+[INFO 11-18 15:06:53] ax.api.client: Trial 27 marked COMPLETED.
+AX screen 28 90 0.08968205362558365
+[INFO 11-18 15:06:56] ax.api.client: Generated new trial 28 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000292, 'targets': 'all', 'batch': 8, 'dropout': 0.050822, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+92d437627585d91a 37 0.34158547401428224
+92d437627585d91a 74 0.15124257087707518
+92d437627585d91a 111 0.07369299948215485
+92d437627585d91a 148 0.0585298690199852
+92d437627585d91a 150 0.07542584329843521
+[INFO 11-18 15:07:16] ax.api.client: Trial 28 marked COMPLETED.
+AX screen 29 90 0.0585298690199852
+[INFO 11-18 15:07:18] ax.api.client: Generated new trial 29 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.00043, 'targets': 'all', 'batch': 8, 'dropout': 0.1, 'weight_decay': 0.042639} using GenerationNode MBM.
+number of parameters: 124.44M
+0983380841f9b112 37 0.3410623550415039
+0983380841f9b112 74 0.23902738988399505
+0983380841f9b112 111 0.06084352612495422
+0983380841f9b112 148 0.0720550411939621
+0983380841f9b112 150 0.10670715004205704
+[INFO 11-18 15:07:38] ax.api.client: Trial 29 marked COMPLETED.
+AX screen 30 90 0.06084352612495422
+[INFO 11-18 15:07:41] ax.api.client: Generated new trial 30 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000391, 'targets': 'all', 'batch': 8, 'dropout': 0.002727, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+7e4ed877362b866a 37 0.4729945158958435
+7e4ed877362b866a 74 0.08788039922714233
+7e4ed877362b866a 111 0.06549595773220063
+7e4ed877362b866a 148 0.06474726170301437
+7e4ed877362b866a 150 0.07283589512109756
+[INFO 11-18 15:08:01] ax.api.client: Trial 30 marked COMPLETED.
+AX screen 31 90 0.06474726170301437
+[INFO 11-18 15:08:03] ax.api.client: Generated new trial 31 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.00041, 'targets': 'attention', 'batch': 8, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+04b614cb0593890d 37 0.40329774856567385
+04b614cb0593890d 74 0.4715862536430359
+04b614cb0593890d 111 0.15546490341424943
+04b614cb0593890d 148 0.07749446123838424
+04b614cb0593890d 150 0.07823808252811432
+[INFO 11-18 15:08:21] ax.api.client: Trial 31 marked COMPLETED.
+AX screen 32 90 0.07749446123838424
+[INFO 11-18 15:08:24] ax.api.client: Generated new trial 32 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000572, 'targets': 'attention', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+16f59238d489f15b 18 0.36614307403564456
+16f59238d489f15b 36 0.1640697628259659
+16f59238d489f15b 54 0.6157264193892479
+16f59238d489f15b 72 0.0741334480047226
+16f59238d489f15b 75 0.05600007176399231
+[INFO 11-18 15:08:42] ax.api.client: Trial 32 marked COMPLETED.
+AX screen 33 90 0.05600007176399231
+[INFO 11-18 15:08:44] ax.api.client: Generated new trial 33 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000375, 'targets': 'attention', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+8f8966396d349152 37 0.3530993843078613
+8f8966396d349152 74 0.11588505297899246
+8f8966396d349152 111 0.0770341756939888
+8f8966396d349152 148 0.07304223716259002
+8f8966396d349152 150 0.08159205496311188
+[INFO 11-18 15:09:03] ax.api.client: Trial 33 marked COMPLETED.
+AX screen 34 90 0.07304223716259002
+[INFO 11-18 15:09:05] ax.api.client: Generated new trial 34 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000522, 'targets': 'attention', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+04da42347b987335 37 0.38593610763549807
+04da42347b987335 74 0.13035786151885986
+04da42347b987335 111 0.09889126658439636
+04da42347b987335 148 0.13057660579681396
+04da42347b987335 150 0.09396896094083786
+[INFO 11-18 15:09:23] ax.api.client: Trial 34 marked COMPLETED.
+AX screen 35 90 0.09396896094083786
+[INFO 11-18 15:09:26] ax.api.client: Generated new trial 35 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000789, 'targets': 'all', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+50c1d28d44a56c4e 37 0.4405854731798172
+50c1d28d44a56c4e 74 0.175171038210392
+50c1d28d44a56c4e 111 0.14751543164253234
+50c1d28d44a56c4e 148 0.1766490489244461
+50c1d28d44a56c4e 150 0.22584734827280045
+[INFO 11-18 15:09:46] ax.api.client: Trial 35 marked COMPLETED.
+AX screen 36 90 0.14751543164253234
+[INFO 11-18 15:09:48] ax.api.client: Generated new trial 36 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.00035, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.077542} using GenerationNode MBM.
+number of parameters: 124.44M
+b60b502a2a963275 18 0.4015708160400391
+b60b502a2a963275 36 0.3579235935211182
+b60b502a2a963275 54 0.09350147813558579
+b60b502a2a963275 72 0.05288821429014206
+b60b502a2a963275 75 0.10308558970689774
+[INFO 11-18 15:10:07] ax.api.client: Trial 36 marked COMPLETED.
+AX screen 37 90 0.05288821429014206
+[INFO 11-18 15:10:10] ax.api.client: Generated new trial 37 with parameters {'rank': 16, 'scale': 4.0, 'lr': 0.000314, 'targets': 'all', 'batch': 4, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+15f901ff294abaee 75 0.1670171231031418
+15f901ff294abaee 150 0.09247641772031784
+15f901ff294abaee 225 0.15811594933271408
+15f901ff294abaee 300 0.186048966050148
+[INFO 11-18 15:10:39] ax.api.client: Trial 37 marked COMPLETED.
+AX screen 38 90 0.09247641772031784
+[INFO 11-18 15:10:42] ax.api.client: Generated new trial 38 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000263, 'targets': 'all', 'batch': 16, 'dropout': 0.083922, 'weight_decay': 0.063532} using GenerationNode MBM.
+number of parameters: 124.44M
+45228cdbc4168f5d 18 0.36822330474853515
+45228cdbc4168f5d 36 0.42810452938079835
+45228cdbc4168f5d 54 0.06597628563642502
+45228cdbc4168f5d 72 0.05620766073465347
+45228cdbc4168f5d 75 0.06721460342407226
+[INFO 11-18 15:11:02] ax.api.client: Trial 38 marked COMPLETED.
+AX screen 39 90 0.05620766073465347
+[INFO 11-18 15:11:04] ax.api.client: Generated new trial 39 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000357, 'targets': 'all', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.019541} using GenerationNode MBM.
+number of parameters: 124.44M
+bc746ef4f38f6183 75 0.4307832908630371
+bc746ef4f38f6183 150 0.11472783416509628
+bc746ef4f38f6183 225 0.07089018166065215
+bc746ef4f38f6183 300 0.09795111566781997
+[INFO 11-18 15:11:33] ax.api.client: Trial 39 marked COMPLETED.
+AX screen 40 90 0.07089018166065215
+[INFO 11-18 15:11:35] ax.api.client: Generated new trial 40 with parameters {'rank': 4, 'scale': 1.0, 'lr': 0.000459, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.032975} using GenerationNode MBM.
+number of parameters: 124.44M
+f6a53e21971718c9 18 0.7189577388763427
+f6a53e21971718c9 36 0.40784860610961915
+f6a53e21971718c9 54 0.4250719714164734
+f6a53e21971718c9 72 0.16396360635757445
+f6a53e21971718c9 75 0.10650599718093873
+[INFO 11-18 15:11:55] ax.api.client: Trial 40 marked COMPLETED.
+AX screen 41 90 0.10650599718093873
+[INFO 11-18 15:11:57] ax.api.client: Generated new trial 41 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000367, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.058106} using GenerationNode MBM.
+number of parameters: 124.44M
+9a902037b940021f 18 0.3694768524169922
+9a902037b940021f 36 0.12164598226547241
+9a902037b940021f 54 0.5624703058600425
+9a902037b940021f 72 0.059030821621418
+9a902037b940021f 75 0.06290513008832932
+[INFO 11-18 15:12:17] ax.api.client: Trial 41 marked COMPLETED.
+AX screen 42 90 0.059030821621418
+[INFO 11-18 15:12:20] ax.api.client: Generated new trial 42 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000464, 'targets': 'attention', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.080283} using GenerationNode MBM.
+number of parameters: 124.44M
+9934742bcb62930e 18 0.46539154052734377
+9934742bcb62930e 36 0.3232725715637207
+9934742bcb62930e 54 0.3515869382023811
+9934742bcb62930e 72 0.061825276613235475
+9934742bcb62930e 75 0.09184414863586426
+[INFO 11-18 15:12:38] ax.api.client: Trial 42 marked COMPLETED.
+AX screen 43 90 0.061825276613235475
+[INFO 11-18 15:12:40] ax.api.client: Generated new trial 43 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000304, 'targets': 'all', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.063315} using GenerationNode MBM.
+number of parameters: 124.44M
+c02b47b8cad3117b 37 0.39190555572509767
+c02b47b8cad3117b 74 0.21968368887901307
+c02b47b8cad3117b 111 0.07886920571327209
+c02b47b8cad3117b 148 0.1393598884344101
+c02b47b8cad3117b 150 0.14248076021671296
+[INFO 11-18 15:13:00] ax.api.client: Trial 43 marked COMPLETED.
+AX screen 44 90 0.07886920571327209
+[INFO 11-18 15:13:03] ax.api.client: Generated new trial 44 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000345, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+e4053e7e6595c314 18 0.3711552047729492
+e4053e7e6595c314 36 0.2612257707118988
+e4053e7e6595c314 54 0.12695155292749405
+e4053e7e6595c314 72 0.21998696953058242
+e4053e7e6595c314 75 0.06050164580345154
+[INFO 11-18 15:13:23] ax.api.client: Trial 44 marked COMPLETED.
+AX screen 45 90 0.06050164580345154
+[INFO 11-18 15:13:26] ax.api.client: Generated new trial 45 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000321, 'targets': 'all', 'batch': 8, 'dropout': 0.1, 'weight_decay': 0.055848} using GenerationNode MBM.
+number of parameters: 124.44M
+3b628635eb39d5c9 37 0.434901807308197
+3b628635eb39d5c9 74 0.2371724885702133
+3b628635eb39d5c9 111 0.06070632010698319
+3b628635eb39d5c9 148 0.07016876727342605
+3b628635eb39d5c9 150 0.08947113454341889
+[INFO 11-18 15:13:46] ax.api.client: Trial 45 marked COMPLETED.
+AX screen 46 90 0.06070632010698319
+[INFO 11-18 15:13:49] ax.api.client: Generated new trial 46 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000404, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.02247} using GenerationNode MBM.
+number of parameters: 124.44M
+57329503965c6346 18 0.42400426864624025
+57329503965c6346 36 0.22156003952026368
+57329503965c6346 54 0.07377888143062591
+57329503965c6346 72 0.09768095076084136
+57329503965c6346 75 0.15934932678937913
+[INFO 11-18 15:14:09] ax.api.client: Trial 46 marked COMPLETED.
+AX screen 47 90 0.07377888143062591
+[INFO 11-18 15:14:11] ax.api.client: Generated new trial 47 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.00061, 'targets': 'all', 'batch': 8, 'dropout': 0.1, 'weight_decay': 0.007029} using GenerationNode MBM.
+number of parameters: 124.44M
+5a4e424afaa8d58e 37 0.5598238158226013
+5a4e424afaa8d58e 74 0.12540723145008087
+5a4e424afaa8d58e 111 0.09275590032339096
+5a4e424afaa8d58e 148 0.0921787977218628
+5a4e424afaa8d58e 150 0.10593276143074036
+[INFO 11-18 15:14:31] ax.api.client: Trial 47 marked COMPLETED.
+AX screen 48 90 0.0921787977218628
+[INFO 11-18 15:14:34] ax.api.client: Generated new trial 48 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000312, 'targets': 'all', 'batch': 16, 'dropout': 0.045408, 'weight_decay': 0.0776} using GenerationNode MBM.
+number of parameters: 124.44M
+08f6e279f371bb0d 18 0.40981670379638674
+08f6e279f371bb0d 36 0.27257364153862
+08f6e279f371bb0d 54 0.15804419100284575
+08f6e279f371bb0d 72 0.12815681517124175
+08f6e279f371bb0d 75 0.052494937479496004
+[INFO 11-18 15:14:54] ax.api.client: Trial 48 marked COMPLETED.
+AX screen 49 90 0.052494937479496004
+[INFO 11-18 15:14:56] ax.api.client: Generated new trial 49 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000815, 'targets': 'attention', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.038853} using GenerationNode MBM.
+number of parameters: 124.44M
+c090433eda67d159 75 0.346702880859375
+c090433eda67d159 150 0.11904990077018737
+c090433eda67d159 225 0.21345871865749358
+c090433eda67d159 300 0.23355933725833894
+[INFO 11-18 15:15:23] ax.api.client: Trial 49 marked COMPLETED.
+AX screen 50 90 0.11904990077018737
+[INFO 11-18 15:15:25] ax.api.client: Generated new trial 50 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000314, 'targets': 'all', 'batch': 4, 'dropout': 0.1, 'weight_decay': 0.034174} using GenerationNode MBM.
+number of parameters: 124.44M
+423d51650668b55a 75 0.4966039991378784
+423d51650668b55a 150 0.17285747349262237
+423d51650668b55a 225 0.1367113173007965
+423d51650668b55a 300 0.09682191550731659
+[INFO 11-18 15:15:55] ax.api.client: Trial 50 marked COMPLETED.
+AX screen 51 90 0.09682191550731659
+[INFO 11-18 15:15:58] ax.api.client: Generated new trial 51 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000368, 'targets': 'all', 'batch': 8, 'dropout': 0.033713, 'weight_decay': 0.011049} using GenerationNode MBM.
+number of parameters: 124.44M
+97784f5b581856e3 37 0.4036219596862793
+97784f5b581856e3 74 0.3698609501123428
+97784f5b581856e3 111 0.08150691121816635
+97784f5b581856e3 148 0.07174100190401077
+97784f5b581856e3 150 0.08254351824522019
+[INFO 11-18 15:16:18] ax.api.client: Trial 51 marked COMPLETED.
+AX screen 52 90 0.07174100190401077
+[INFO 11-18 15:16:21] ax.api.client: Generated new trial 52 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000271, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.038865} using GenerationNode MBM.
+number of parameters: 124.44M
+71f8fea9bc62245c 18 0.3893180084228516
+71f8fea9bc62245c 36 0.24549652576446535
+71f8fea9bc62245c 54 0.11398660868406296
+71f8fea9bc62245c 72 0.06647640228271484
+71f8fea9bc62245c 75 0.11252234995365143
+[INFO 11-18 15:16:41] ax.api.client: Trial 52 marked COMPLETED.
+AX screen 53 90 0.06647640228271484
+[INFO 11-18 15:16:43] ax.api.client: Generated new trial 53 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000494, 'targets': 'attention', 'batch': 16, 'dropout': 0.02494, 'weight_decay': 0.060005} using GenerationNode MBM.
+number of parameters: 124.44M
+a465861df2a6a6c2 18 0.42421737670898435
+a465861df2a6a6c2 36 0.3698036336898804
+a465861df2a6a6c2 54 0.27532765090465544
+a465861df2a6a6c2 72 0.054935245513916015
+a465861df2a6a6c2 75 0.07574494153261185
+[INFO 11-18 15:17:01] ax.api.client: Trial 53 marked COMPLETED.
+AX screen 54 90 0.054935245513916015
+[INFO 11-18 15:17:04] ax.api.client: Generated new trial 54 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000385, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+64a7632a38e36dbc 18 0.4575390863418579
+64a7632a38e36dbc 36 0.21084777712821962
+64a7632a38e36dbc 54 0.23419810503721236
+64a7632a38e36dbc 72 0.06438611626625061
+64a7632a38e36dbc 75 0.052034411132335666
+[INFO 11-18 15:17:24] ax.api.client: Trial 54 marked COMPLETED.
+AX screen 55 90 0.052034411132335666
+[INFO 11-18 15:17:26] ax.api.client: Generated new trial 55 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000384, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+6865dd8bbb5f2f03 18 0.37967079162597656
+6865dd8bbb5f2f03 36 0.47271960020065307
+6865dd8bbb5f2f03 54 0.06444998115301132
+6865dd8bbb5f2f03 72 0.0965083447098732
+6865dd8bbb5f2f03 75 0.0795655769109726
+[INFO 11-18 15:17:47] ax.api.client: Trial 55 marked COMPLETED.
+AX screen 56 90 0.06444998115301132
+[INFO 11-18 15:17:49] ax.api.client: Generated new trial 56 with parameters {'rank': 2, 'scale': 2.0, 'lr': 0.000609, 'targets': 'all', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+faa8aeecadad6f83 37 0.4751698970794678
+faa8aeecadad6f83 74 0.14649856448173523
+faa8aeecadad6f83 111 0.06938002675771714
+faa8aeecadad6f83 148 0.08906572014093399
+faa8aeecadad6f83 150 0.07502714455127717
+[INFO 11-18 15:18:09] ax.api.client: Trial 56 marked COMPLETED.
+AX screen 57 90 0.06938002675771714
+[INFO 11-18 15:18:11] ax.api.client: Generated new trial 57 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000302, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+a5f7151e93186794 18 0.4714061164855957
+a5f7151e93186794 36 0.3213514518737793
+a5f7151e93186794 54 0.19163525581359864
+a5f7151e93186794 72 0.09650921314954758
+a5f7151e93186794 75 0.05289131432771683
+[INFO 11-18 15:18:32] ax.api.client: Trial 57 marked COMPLETED.
+AX screen 58 90 0.05289131432771683
+[INFO 11-18 15:18:34] ax.api.client: Generated new trial 58 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.00057, 'targets': 'attention', 'batch': 16, 'dropout': 0.062866, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+646c6e0c555dace8 18 0.3582745361328125
+646c6e0c555dace8 36 0.3636335891485214
+646c6e0c555dace8 54 0.20805321514606476
+646c6e0c555dace8 72 0.05660546332597732
+646c6e0c555dace8 75 0.06880777925252915
+[INFO 11-18 15:18:53] ax.api.client: Trial 58 marked COMPLETED.
+AX screen 59 90 0.05660546332597732
+[INFO 11-18 15:18:55] ax.api.client: Generated new trial 59 with parameters {'rank': 2, 'scale': 2.0, 'lr': 0.001, 'targets': 'attention', 'batch': 4, 'dropout': 0.095124, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+7c3f137297344c55 75 0.5873668622970581
+7c3f137297344c55 150 0.08011602967977524
+7c3f137297344c55 225 0.12123663306236267
+7c3f137297344c55 300 0.1207047301530838
+[INFO 11-18 15:19:22] ax.api.client: Trial 59 marked COMPLETED.
+AX screen 60 90 0.08011602967977524
+[INFO 11-18 15:19:25] ax.api.client: Generated new trial 60 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000479, 'targets': 'all', 'batch': 16, 'dropout': 0.064615, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+f71f114c159dfb61 18 0.33247833251953124
+f71f114c159dfb61 36 0.20014484405517577
+f71f114c159dfb61 54 0.12051841646432876
+f71f114c159dfb61 72 0.18428030639886855
+f71f114c159dfb61 75 0.055518401861190794
+[INFO 11-18 15:19:45] ax.api.client: Trial 60 marked COMPLETED.
+AX screen 61 90 0.055518401861190794
+[INFO 11-18 15:19:48] ax.api.client: Generated new trial 61 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000352, 'targets': 'all', 'batch': 16, 'dropout': 0.055054, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+d72564c0e5d6b8b8 18 0.4006418418884277
+d72564c0e5d6b8b8 36 0.16447547912597657
+d72564c0e5d6b8b8 54 0.05861317574977875
+d72564c0e5d6b8b8 72 0.06076133519411087
+d72564c0e5d6b8b8 75 0.05488024562597275
+[INFO 11-18 15:20:08] ax.api.client: Trial 61 marked COMPLETED.
+AX screen 62 90 0.05488024562597275
+[INFO 11-18 15:20:10] ax.api.client: Generated new trial 62 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000241, 'targets': 'all', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+d8b43e46fd26451a 75 0.45732831954956055
+d8b43e46fd26451a 150 0.47783697009086606
+d8b43e46fd26451a 225 0.10987833350896835
+d8b43e46fd26451a 300 0.11472519129514694
+[INFO 11-18 15:20:39] ax.api.client: Trial 62 marked COMPLETED.
+AX screen 63 90 0.10987833350896835
+[INFO 11-18 15:20:42] ax.api.client: Generated new trial 63 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000344, 'targets': 'all', 'batch': 16, 'dropout': 0.074802, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+8ae46f2c4b650ef6 18 0.39101987838745117
+8ae46f2c4b650ef6 36 0.15686989307403565
+8ae46f2c4b650ef6 54 0.06289874345064163
+8ae46f2c4b650ef6 72 0.06801277190446854
+8ae46f2c4b650ef6 75 0.055765577852725984
+[INFO 11-18 15:21:02] ax.api.client: Trial 63 marked COMPLETED.
+AX screen 64 90 0.055765577852725984
+[INFO 11-18 15:21:05] ax.api.client: Generated new trial 64 with parameters {'rank': 4, 'scale': 2.0, 'lr': 0.000616, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+d2630557c66be2a3 18 0.3774864196777344
+d2630557c66be2a3 36 0.26573437213897705
+d2630557c66be2a3 54 0.07120932459831238
+d2630557c66be2a3 72 0.05874228537082672
+d2630557c66be2a3 75 0.12366630852222443
+[INFO 11-18 15:21:25] ax.api.client: Trial 64 marked COMPLETED.
+AX screen 65 90 0.05874228537082672
+[INFO 11-18 15:21:27] ax.api.client: Generated new trial 65 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000318, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+4da31b44275cb480 18 0.44599428176879885
+4da31b44275cb480 36 0.32544750213623047
+4da31b44275cb480 54 0.1353944194316864
+4da31b44275cb480 72 0.05435400366783142
+4da31b44275cb480 75 0.053549083769321444
+[INFO 11-18 15:21:48] ax.api.client: Trial 65 marked COMPLETED.
+AX screen 66 90 0.053549083769321444
+[INFO 11-18 15:21:50] ax.api.client: Generated new trial 66 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000311, 'targets': 'attention', 'batch': 16, 'dropout': 0.031051, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+a8a8d94f6edfeaed 18 0.7448408007621765
+a8a8d94f6edfeaed 36 0.3653519439697266
+a8a8d94f6edfeaed 54 0.3086680221557617
+a8a8d94f6edfeaed 72 0.08130105197429657
+a8a8d94f6edfeaed 75 0.09805714011192322
+[INFO 11-18 15:22:09] ax.api.client: Trial 66 marked COMPLETED.
+AX screen 67 90 0.08130105197429657
+[INFO 11-18 15:22:12] ax.api.client: Generated new trial 67 with parameters {'rank': 16, 'scale': 4.0, 'lr': 0.000166, 'targets': 'all', 'batch': 4, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+0eea007a71331998 75 0.4799400091171265
+0eea007a71331998 150 0.17372885644435881
+0eea007a71331998 225 0.1206822845339775
+0eea007a71331998 300 0.12166608303785324
+[INFO 11-18 15:22:42] ax.api.client: Trial 67 marked COMPLETED.
+AX screen 68 90 0.1206822845339775
+[INFO 11-18 15:22:44] ax.api.client: Generated new trial 68 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000304, 'targets': 'all', 'batch': 16, 'dropout': 0.037904, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+54b31b103f271c89 18 0.4809029769897461
+54b31b103f271c89 36 0.32387996673583985
+54b31b103f271c89 54 0.15430985480546952
+54b31b103f271c89 72 0.057427474558353425
+54b31b103f271c89 75 0.05840839952230453
+[INFO 11-18 15:23:04] ax.api.client: Trial 68 marked COMPLETED.
+AX screen 69 90 0.057427474558353425
+[INFO 11-18 15:23:07] ax.api.client: Generated new trial 69 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000494, 'targets': 'all', 'batch': 16, 'dropout': 0.066398, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+ebe97986cb3fb156 18 0.3217379760742187
+ebe97986cb3fb156 36 0.269202339053154
+ebe97986cb3fb156 54 0.07865069270133972
+ebe97986cb3fb156 72 0.21062014997005463
+ebe97986cb3fb156 75 0.04947138011455536
+[INFO 11-18 15:23:28] ax.api.client: Trial 69 marked COMPLETED.
+AX screen 70 90 0.04947138011455536
+[INFO 11-18 15:23:31] ax.api.client: Generated new trial 70 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000511, 'targets': 'all', 'batch': 16, 'dropout': 0.026639, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+31fab3cae5c9dea7 18 0.33931320190429687
+31fab3cae5c9dea7 36 0.29545766800642015
+31fab3cae5c9dea7 54 0.05899340003728867
+31fab3cae5c9dea7 72 0.29562871605157853
+31fab3cae5c9dea7 75 0.051908075511455536
+[INFO 11-18 15:23:51] ax.api.client: Trial 70 marked COMPLETED.
+AX screen 71 90 0.051908075511455536
+[INFO 11-18 15:23:54] ax.api.client: Generated new trial 71 with parameters {'rank': 2, 'scale': 1.0, 'lr': 0.000786, 'targets': 'attention', 'batch': 4, 'dropout': 0.037369, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+98722f702024ff11 75 0.5697196102142335
+98722f702024ff11 150 0.24603327989578247
+98722f702024ff11 225 0.13407113492488862
+98722f702024ff11 300 0.12083216905593872
+[INFO 11-18 15:24:21] ax.api.client: Trial 71 marked COMPLETED.
+AX screen 72 90 0.12083216905593872
+[INFO 11-18 15:24:24] ax.api.client: Generated new trial 72 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000506, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+c844af566f0db671 18 0.32862680435180663
+c844af566f0db671 36 0.1698595952987671
+c844af566f0db671 54 0.12747364163398742
+c844af566f0db671 72 0.3772045195102692
+c844af566f0db671 75 0.05283050984144211
+[INFO 11-18 15:24:45] ax.api.client: Trial 72 marked COMPLETED.
+AX screen 73 90 0.05283050984144211
+[INFO 11-18 15:24:48] ax.api.client: Generated new trial 73 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000498, 'targets': 'all', 'batch': 16, 'dropout': 0.043573, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+354a55efb04f3848 18 0.3328626251220703
+354a55efb04f3848 36 0.1901179838180542
+354a55efb04f3848 54 0.1115602508187294
+354a55efb04f3848 72 0.11475699096918106
+354a55efb04f3848 75 0.06759031593799592
+[INFO 11-18 15:25:08] ax.api.client: Trial 73 marked COMPLETED.
+AX screen 74 90 0.06759031593799592
+[INFO 11-18 15:25:11] ax.api.client: Generated new trial 74 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000511, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+4d7d34360cf02af9 18 0.33299850463867187
+4d7d34360cf02af9 36 0.340845362842083
+4d7d34360cf02af9 54 0.0936097639799118
+4d7d34360cf02af9 72 0.11349332392215729
+4d7d34360cf02af9 75 0.07152674645185471
+[INFO 11-18 15:25:32] ax.api.client: Trial 74 marked COMPLETED.
+AX screen 75 90 0.07152674645185471
+[INFO 11-18 15:25:35] ax.api.client: Generated new trial 75 with parameters {'rank': 4, 'scale': 2.0, 'lr': 0.000701, 'targets': 'all', 'batch': 8, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+80ab652c82fcabca 37 0.4549255466461182
+80ab652c82fcabca 74 0.09441506862640381
+80ab652c82fcabca 111 0.08421589940786361
+80ab652c82fcabca 148 0.06402180254459382
+80ab652c82fcabca 150 0.0712798672914505
+[INFO 11-18 15:25:55] ax.api.client: Trial 75 marked COMPLETED.
+AX screen 76 90 0.06402180254459382
+[INFO 11-18 15:25:58] ax.api.client: Generated new trial 76 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000452, 'targets': 'all', 'batch': 16, 'dropout': 0.042356, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+9c0e9eeaa1076a46 18 0.4279628276824951
+9c0e9eeaa1076a46 36 0.2288242143392563
+9c0e9eeaa1076a46 54 0.14626785546541213
+9c0e9eeaa1076a46 72 0.08439974069595337
+9c0e9eeaa1076a46 75 0.06644016146659851
+[INFO 11-18 15:26:18] ax.api.client: Trial 76 marked COMPLETED.
+AX screen 77 90 0.06644016146659851
+[INFO 11-18 15:26:21] ax.api.client: Generated new trial 77 with parameters {'rank': 32, 'scale': 1.0, 'lr': 0.000533, 'targets': 'attention', 'batch': 4, 'dropout': 0.03982, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+fb1348548f25d596 75 0.30041816234588625
+fb1348548f25d596 150 0.08949950456619263
+fb1348548f25d596 225 0.28557980686426165
+fb1348548f25d596 300 0.11011840969324112
+[INFO 11-18 15:26:49] ax.api.client: Trial 77 marked COMPLETED.
+AX screen 78 90 0.08949950456619263
+[INFO 11-18 15:26:52] ax.api.client: Generated new trial 78 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000568, 'targets': 'attention', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+26f33046e39b8a52 18 0.4299024200439453
+26f33046e39b8a52 36 0.3211658477783203
+26f33046e39b8a52 54 0.2745623803138733
+26f33046e39b8a52 72 0.10366490006446838
+26f33046e39b8a52 75 0.15545158922672273
+[INFO 11-18 15:27:10] ax.api.client: Trial 78 marked COMPLETED.
+AX screen 79 90 0.10366490006446838
+[INFO 11-18 15:27:13] ax.api.client: Generated new trial 79 with parameters {'rank': 16, 'scale': 2.0, 'lr': 0.000344, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+624384b45d1fa43e 18 0.33567529678344726
+624384b45d1fa43e 36 0.15295092821121214
+624384b45d1fa43e 54 0.06664397299289704
+624384b45d1fa43e 72 0.5009422767162323
+624384b45d1fa43e 75 0.07972332417964935
+[INFO 11-18 15:27:33] ax.api.client: Trial 79 marked COMPLETED.
+AX screen 80 90 0.06664397299289704
+[INFO 11-18 15:27:36] ax.api.client: Generated new trial 80 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000299, 'targets': 'attention', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+f838e597fd56de60 18 0.8103555631637573
+f838e597fd56de60 36 0.3737897682189941
+f838e597fd56de60 54 0.4527107334136963
+f838e597fd56de60 72 0.25309349536895753
+f838e597fd56de60 75 0.3638980507850647
+[INFO 11-18 15:27:55] ax.api.client: Trial 80 marked COMPLETED.
+AX screen 81 90 0.25309349536895753
+[INFO 11-18 15:27:57] ax.api.client: Generated new trial 81 with parameters {'rank': 32, 'scale': 2.0, 'lr': 0.000552, 'targets': 'attention', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+db2cdcbebcd560d7 18 0.2745585632324219
+db2cdcbebcd560d7 36 0.13623125195503236
+db2cdcbebcd560d7 54 0.10100860148668289
+db2cdcbebcd560d7 72 0.06133666902780533
+db2cdcbebcd560d7 75 0.0802257376909256
+[INFO 11-18 15:28:16] ax.api.client: Trial 81 marked COMPLETED.
+AX screen 82 90 0.06133666902780533
+[INFO 11-18 15:28:19] ax.api.client: Generated new trial 82 with parameters {'rank': 32, 'scale': 2.0, 'lr': 0.000535, 'targets': 'all', 'batch': 16, 'dropout': 0.004204, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+6f627708c3cdf23d 18 0.3597810935974121
+6f627708c3cdf23d 36 0.11362284868955612
+6f627708c3cdf23d 54 0.07969588041305542
+6f627708c3cdf23d 72 0.07765383809804917
+6f627708c3cdf23d 75 0.07382982432842254
+[INFO 11-18 15:28:39] ax.api.client: Trial 82 marked COMPLETED.
+AX screen 83 90 0.07382982432842254
+[INFO 11-18 15:28:43] ax.api.client: Generated new trial 83 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000169, 'targets': 'all', 'batch': 4, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+de591efad41ac681 75 0.5151441669464112
+de591efad41ac681 150 0.3267643928527832
+de591efad41ac681 225 0.12450871169567108
+de591efad41ac681 300 0.09975647300481796
+[INFO 11-18 15:29:12] ax.api.client: Trial 83 marked COMPLETED.
+AX screen 84 90 0.09975647300481796
+[INFO 11-18 15:29:16] ax.api.client: Generated new trial 84 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000407, 'targets': 'attention', 'batch': 16, 'dropout': 0.062323, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+a6aaca33cfa0ed02 18 0.44116371154785156
+a6aaca33cfa0ed02 36 0.2798379135131836
+a6aaca33cfa0ed02 54 0.1970127832889557
+a6aaca33cfa0ed02 72 0.07608283877372742
+a6aaca33cfa0ed02 75 0.12178730487823486
+[INFO 11-18 15:29:34] ax.api.client: Trial 84 marked COMPLETED.
+AX screen 85 90 0.07608283877372742
+[INFO 11-18 15:29:38] ax.api.client: Generated new trial 85 with parameters {'rank': 4, 'scale': 4.0, 'lr': 0.000583, 'targets': 'all', 'batch': 16, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+a87dc8144648df8a 18 0.35801502227783205
+a87dc8144648df8a 36 0.15814280033111572
+a87dc8144648df8a 54 0.14662006735801697
+a87dc8144648df8a 72 0.06481714397668839
+a87dc8144648df8a 75 0.14590161591768264
+[INFO 11-18 15:29:58] ax.api.client: Trial 85 marked COMPLETED.
+AX screen 86 90 0.06481714397668839
+[INFO 11-18 15:30:01] ax.api.client: Generated new trial 86 with parameters {'rank': 4, 'scale': 2.0, 'lr': 0.000588, 'targets': 'all', 'batch': 4, 'dropout': 0.0, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+2e4bc0ad4642d54e 75 0.40190634727478025
+2e4bc0ad4642d54e 150 0.1255898207426071
+2e4bc0ad4642d54e 225 0.07387168437242508
+2e4bc0ad4642d54e 300 0.11800852626562118
+[INFO 11-18 15:30:31] ax.api.client: Trial 86 marked COMPLETED.
+AX screen 87 90 0.07387168437242508
+[INFO 11-18 15:30:34] ax.api.client: Generated new trial 87 with parameters {'rank': 4, 'scale': 2.0, 'lr': 0.001, 'targets': 'attention', 'batch': 16, 'dropout': 0.09136, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+a45c49cca291a71a 18 0.49509368896484374
+a45c49cca291a71a 36 0.35420207023620603
+a45c49cca291a71a 54 0.248288531601429
+a45c49cca291a71a 72 0.09511543720960618
+a45c49cca291a71a 75 0.10462676137685775
+[INFO 11-18 15:30:52] ax.api.client: Trial 87 marked COMPLETED.
+AX screen 88 90 0.09511543720960618
+[INFO 11-18 15:30:56] ax.api.client: Generated new trial 88 with parameters {'rank': 8, 'scale': 4.0, 'lr': 0.000389, 'targets': 'all', 'batch': 4, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+43b98d69a2a1ce61 75 0.2916498351097107
+43b98d69a2a1ce61 150 0.08964360952377319
+43b98d69a2a1ce61 225 0.21862880319356917
+43b98d69a2a1ce61 300 0.2817597848176956
+[INFO 11-18 15:31:26] ax.api.client: Trial 88 marked COMPLETED.
+AX screen 89 90 0.08964360952377319
+[INFO 11-18 15:31:29] ax.api.client: Generated new trial 89 with parameters {'rank': 8, 'scale': 2.0, 'lr': 0.000293, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.0} using GenerationNode MBM.
+number of parameters: 124.44M
+678abdabda82ebac 18 0.5054646492004394
+678abdabda82ebac 36 0.3236775588989258
+678abdabda82ebac 54 0.1840839198231697
+678abdabda82ebac 72 0.060000548362731936
+678abdabda82ebac 75 0.06693295836448669
+[INFO 11-18 15:31:49] ax.api.client: Trial 89 marked COMPLETED.
+AX screen 90 90 0.060000548362731936
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "rank". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "scale". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "targets". Defaulting to `True`  since there are exactly two choices.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/ax/api/utils/instantiation/from_config.py:91: AxParameterWarning: `is_ordered` is not specified for `ChoiceParameter` "batch". Defaulting to `True`  since the parameter is not of type string.. To override this behavior (or avoid this warning), specify `is_ordered` during `ChoiceParameter` construction. Note that choice parameters with exactly 2 choices are always considered ordered and that the user-supplied `is_ordered` has no effect in this particular case.
+  return ChoiceParameter(
+[INFO 11-18 15:31:50] ax.api.client: GenerationStrategy(name='MBM:fast', nodes=[GenerationNode(name='MBM', generator_specs=[GeneratorSpec(generator_enum=BoTorch, generator_key_override=None)], transition_criteria=None, suggested_experiment_status=ExperimentStatus.OPTIMIZATION, pausing_criteria=None)]) chosen based on user input and problem structure.
+number of parameters: 124.44M
+824fbd47ea79b12f 150 0.0903708890080452
+824fbd47ea79b12f 300 0.11954511642456055
+824fbd47ea79b12f 450 0.15592045426368714
+824fbd47ea79b12f 600 0.14008021384477615
+[INFO 11-18 15:33:20] ax.api.client: Trial 0 marked COMPLETED.
+AX full 1 25 0.0903708890080452
+number of parameters: 124.44M
+b3ece299ce462ed3 150 0.11515076279640198
+b3ece299ce462ed3 300 0.09726496368646621
+b3ece299ce462ed3 450 0.0968819084763527
+b3ece299ce462ed3 600 0.13225718408823015
+[INFO 11-18 15:34:50] ax.api.client: Trial 1 marked COMPLETED.
+AX full 2 25 0.0968819084763527
+number of parameters: 124.44M
+271ef8198c6c15e4 150 0.1556880232691765
+271ef8198c6c15e4 300 0.14978902846574782
+271ef8198c6c15e4 450 0.20121289610862733
+271ef8198c6c15e4 600 0.10203416883945465
+[INFO 11-18 15:36:19] ax.api.client: Trial 2 marked COMPLETED.
+AX full 3 25 0.10203416883945465
+number of parameters: 124.44M
+127be04c2e05f5d7 150 0.09265834480524063
+127be04c2e05f5d7 300 0.11077766686677933
+127be04c2e05f5d7 450 0.1254405003786087
+127be04c2e05f5d7 600 0.17920668333768844
+[INFO 11-18 15:37:50] ax.api.client: Trial 3 marked COMPLETED.
+AX full 4 25 0.09265834480524063
+number of parameters: 124.44M
+5978666d23197a57 150 0.06876514941453933
+5978666d23197a57 300 0.10225561678409577
+5978666d23197a57 450 0.08445395350456238
+5978666d23197a57 600 0.17021822452545166
+[INFO 11-18 15:39:20] ax.api.client: Trial 4 marked COMPLETED.
+AX full 5 25 0.06876514941453933
+number of parameters: 124.44M
+a1c2befb27f0ba54 150 0.27879261136054995
+a1c2befb27f0ba54 300 0.10689450323581695
+a1c2befb27f0ba54 450 0.09630326181650162
+a1c2befb27f0ba54 600 0.13090231001377106
+[INFO 11-18 15:40:50] ax.api.client: Trial 5 marked COMPLETED.
+AX full 6 25 0.09630326181650162
+number of parameters: 124.44M
+9287a4631f346f73 150 0.17922697216272354
+9287a4631f346f73 300 0.11742289990186691
+9287a4631f346f73 450 0.0853849521279335
+9287a4631f346f73 600 0.11417248219251633
+[INFO 11-18 15:42:20] ax.api.client: Trial 6 marked COMPLETED.
+AX full 7 25 0.0853849521279335
+number of parameters: 124.44M
+3b10716866018c68 150 0.14929083734750748
+3b10716866018c68 300 0.1461878940463066
+3b10716866018c68 450 0.09466826111078262
+3b10716866018c68 600 0.1476724451780319
+[INFO 11-18 15:43:51] ax.api.client: Trial 7 marked COMPLETED.
+AX full 8 25 0.09466826111078262
+number of parameters: 124.44M
+1da8b8e4bbf660f5 150 0.0772846919298172
+1da8b8e4bbf660f5 300 0.13168828874826433
+1da8b8e4bbf660f5 450 0.10208191335201264
+1da8b8e4bbf660f5 600 0.14411984086036683
+[INFO 11-18 15:45:18] ax.api.client: Trial 8 marked COMPLETED.
+AX full 9 25 0.0772846919298172
+[INFO 11-18 15:45:21] ax.api.client: Generated new trial 9 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000626, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+aac0fcfad76a98f5 150 0.07804662436246872
+aac0fcfad76a98f5 300 0.09545078724622727
+aac0fcfad76a98f5 450 0.1618029808998108
+aac0fcfad76a98f5 600 0.14459671407938005
+[INFO 11-18 15:46:50] ax.api.client: Trial 9 marked COMPLETED.
+AX full 10 25 0.07804662436246872
+[INFO 11-18 15:46:53] ax.api.client: Generated new trial 10 with parameters {'rank': 16, 'scale': 2.0, 'lr': 0.00047, 'targets': 'all', 'batch': 16, 'dropout': 0.1, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+1907d5f92d26a0ee 150 0.11954219728708267
+1907d5f92d26a0ee 300 0.125511215031147
+1907d5f92d26a0ee 450 0.12694781720638276
+1907d5f92d26a0ee 600 0.17099486619234086
+[INFO 11-18 15:48:23] ax.api.client: Trial 10 marked COMPLETED.
+AX full 11 25 0.11954219728708267
+[INFO 11-18 15:48:28] ax.api.client: Generated new trial 11 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000466, 'targets': 'all', 'batch': 16, 'dropout': 0.089369, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+7c25a7b7d3cafb7f 150 0.06622653722763061
+7c25a7b7d3cafb7f 300 0.10249600976705552
+7c25a7b7d3cafb7f 450 0.13913328796625138
+7c25a7b7d3cafb7f 600 0.196349096596241
+[INFO 11-18 15:49:58] ax.api.client: Trial 11 marked COMPLETED.
+AX full 12 25 0.06622653722763061
+[INFO 11-18 15:50:03] ax.api.client: Generated new trial 12 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000463, 'targets': 'all', 'batch': 8, 'dropout': 0.089808, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+a3800db36a3ee851 300 0.06761587530374527
+a3800db36a3ee851 600 0.14832039266824723
+a3800db36a3ee851 900 0.19989155143499374
+a3800db36a3ee851 1200 0.1301730427145958
+[INFO 11-18 15:51:36] ax.api.client: Trial 12 marked COMPLETED.
+AX full 13 25 0.06761587530374527
+[INFO 11-18 15:51:40] ax.api.client: Generated new trial 13 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000464, 'targets': 'all', 'batch': 32, 'dropout': 0.089053, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+601ac798d17f29e0 75 0.05790344685316086
+601ac798d17f29e0 150 0.06694806814193725
+601ac798d17f29e0 225 0.08232601881027221
+601ac798d17f29e0 300 0.10613925278186798
+[INFO 11-18 15:53:07] ax.api.client: Trial 13 marked COMPLETED.
+AX full 14 25 0.05790344685316086
+[INFO 11-18 15:53:10] ax.api.client: Generated new trial 14 with parameters {'rank': 4, 'scale': 1.0, 'lr': 0.000465, 'targets': 'all', 'batch': 32, 'dropout': 0.086421, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+dd6e855fa5804477 75 0.0824779999256134
+dd6e855fa5804477 150 0.06565965980291366
+dd6e855fa5804477 225 0.09980307430028916
+dd6e855fa5804477 300 0.08104633152484894
+[INFO 11-18 15:54:38] ax.api.client: Trial 14 marked COMPLETED.
+AX full 15 25 0.06565965980291366
+[INFO 11-18 15:54:42] ax.api.client: Generated new trial 15 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000465, 'targets': 'all', 'batch': 32, 'dropout': 0.073501, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+a6f3a4448e19c434 75 0.05747730195522308
+a6f3a4448e19c434 150 0.07058611363172532
+a6f3a4448e19c434 225 0.08511721938848496
+a6f3a4448e19c434 300 0.10610968589782716
+[INFO 11-18 15:56:10] ax.api.client: Trial 15 marked COMPLETED.
+AX full 16 25 0.05747730195522308
+[INFO 11-18 15:56:13] ax.api.client: Generated new trial 16 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000411, 'targets': 'all', 'batch': 32, 'dropout': 0.074917, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+c31cd2b12321256c 75 0.0633745962381363
+c31cd2b12321256c 150 0.06265333920717239
+c31cd2b12321256c 225 0.0836833131313324
+c31cd2b12321256c 300 0.08258451491594315
+[INFO 11-18 15:57:42] ax.api.client: Trial 16 marked COMPLETED.
+AX full 17 25 0.06265333920717239
+[INFO 11-18 15:57:44] ax.api.client: Generated new trial 17 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000508, 'targets': 'all', 'batch': 32, 'dropout': 0.078316, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+4efea07ea2e574b2 75 0.055535298883914945
+4efea07ea2e574b2 150 0.08212399542331696
+4efea07ea2e574b2 225 0.10085318863391876
+4efea07ea2e574b2 300 0.09718981802463532
+[INFO 11-18 15:59:13] ax.api.client: Trial 17 marked COMPLETED.
+AX full 18 25 0.055535298883914945
+[INFO 11-18 15:59:16] ax.api.client: Generated new trial 18 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000515, 'targets': 'all', 'batch': 4, 'dropout': 0.075224, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+266ea0c85064c506 600 0.1424295175075531
+266ea0c85064c506 1200 0.14669976830482484
+266ea0c85064c506 1800 0.15022705852985382
+266ea0c85064c506 2400 0.4592588996887207
+[INFO 11-18 16:02:10] ax.api.client: Trial 18 marked COMPLETED.
+AX full 19 25 0.1424295175075531
+[INFO 11-18 16:02:12] ax.api.client: Generated new trial 19 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000536, 'targets': 'all', 'batch': 32, 'dropout': 0.08171, 'weight_decay': 0.1} using GenerationNode MBM.
+number of parameters: 124.44M
+1b4834f6d4a1e43d 75 0.06252757370471955
+1b4834f6d4a1e43d 150 0.0744661357998848
+1b4834f6d4a1e43d 225 0.05632506549358368
+1b4834f6d4a1e43d 300 0.1010909378528595
+[INFO 11-18 16:03:41] ax.api.client: Trial 19 marked COMPLETED.
+AX full 20 25 0.05632506549358368
+[INFO 11-18 16:03:44] ax.api.client: Generated new trial 20 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000539, 'targets': 'all', 'batch': 32, 'dropout': 0.077656, 'weight_decay': 0.08621} using GenerationNode MBM.
+number of parameters: 124.44M
+2011723613ba07de 75 0.0541533300280571
+2011723613ba07de 150 0.10474487036466598
+2011723613ba07de 225 0.10291012912988663
+2011723613ba07de 300 0.11541891634464264
+[INFO 11-18 16:05:12] ax.api.client: Trial 20 marked COMPLETED.
+AX full 21 25 0.0541533300280571
+[INFO 11-18 16:05:15] ax.api.client: Generated new trial 21 with parameters {'rank': 16, 'scale': 1.0, 'lr': 0.000499, 'targets': 'all', 'batch': 32, 'dropout': 0.075438, 'weight_decay': 0.08425} using GenerationNode MBM.
+number of parameters: 124.44M
+35c05c699eaa3cc7 75 0.06412462085485458
+35c05c699eaa3cc7 150 0.0742204663157463
+35c05c699eaa3cc7 225 0.08422470986843109
+35c05c699eaa3cc7 300 0.08863676279783249
+[INFO 11-18 16:06:44] ax.api.client: Trial 21 marked COMPLETED.
+AX full 22 25 0.06412462085485458
+[INFO 11-18 16:06:47] ax.api.client: Generated new trial 22 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.000647, 'targets': 'all', 'batch': 32, 'dropout': 0.084306, 'weight_decay': 0.091963} using GenerationNode MBM.
+number of parameters: 124.44M
+3afb709e4ffcdbbf 75 0.05906607091426849
+3afb709e4ffcdbbf 150 0.06363816857337952
+3afb709e4ffcdbbf 225 0.07705117225646972
+3afb709e4ffcdbbf 300 0.1090823882818222
+[INFO 11-18 16:08:15] ax.api.client: Trial 22 marked COMPLETED.
+AX full 23 25 0.05906607091426849
+[INFO 11-18 16:08:18] ax.api.client: Generated new trial 23 with parameters {'rank': 4, 'scale': 1.0, 'lr': 0.000592, 'targets': 'all', 'batch': 32, 'dropout': 0.049919, 'weight_decay': 0.075893} using GenerationNode MBM.
+number of parameters: 124.44M
+6445f13a99c04e0c 75 0.0744818925857544
+6445f13a99c04e0c 150 0.06940928220748901
+6445f13a99c04e0c 225 0.07500565022230149
+6445f13a99c04e0c 300 0.08250592201948166
+[INFO 11-18 16:09:47] ax.api.client: Trial 23 marked COMPLETED.
+AX full 24 25 0.06940928220748901
+/home/sashazli/MQP/Transformer-Acceleration-MQP/transformer_syed/minGPT/experiments/ax_optimization/.venv/lib/python3.12/site-packages/botorch/optim/optimize.py:844: RuntimeWarning: Optimization failed in `gen_candidates_scipy` with the following warning(s):
+[OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizeWarning('Unknown solver options: tol'), OptimizationWarning('Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .')]
+Because you specified `batch_initial_conditions` larger than required `num_restarts`, optimization will not be retried with new initial conditions and will proceed with the current solution. Suggested remediation: Try again with different `batch_initial_conditions`, don't provide `batch_initial_conditions`, or increase `num_restarts`.
+  return _optimize_acqf_batch(opt_inputs=opt_inputs)
+[INFO 11-18 16:09:49] ax.api.client: Generated new trial 24 with parameters {'rank': 8, 'scale': 1.0, 'lr': 0.00053, 'targets': 'all', 'batch': 32, 'dropout': 0.08111, 'weight_decay': 0.092786} using GenerationNode MBM.
+number of parameters: 124.44M
+fd4cb4c790acb83f 75 0.05451324909925461
+fd4cb4c790acb83f 150 0.09984370470046997
+fd4cb4c790acb83f 225 0.10833246052265168
+fd4cb4c790acb83f 300 0.15034791678190232
+[INFO 11-18 16:11:18] ax.api.client: Trial 24 marked COMPLETED.
+AX full 25 25 0.05451324909925461
+number of parameters: 124.44M
+371c309f47c95288 75 0.08196238398551942
+371c309f47c95288 150 0.0824286761879921
+371c309f47c95288 225 0.08147547721862793
+371c309f47c95288 300 0.09020944118499756
+number of parameters: 124.44M
+abd4fbaacc59dfaf 75 0.06944581061601639
+abd4fbaacc59dfaf 150 0.07926097452640533
+abd4fbaacc59dfaf 225 0.09253287464380264
+abd4fbaacc59dfaf 300 0.08523437201976776
+number of parameters: 124.44M
+47538c01fd59ddd2 75 0.07629449337720871
+47538c01fd59ddd2 150 0.08381550401449203
+47538c01fd59ddd2 225 0.08559575200080871
+47538c01fd59ddd2 300 0.0855250808596611
+number of parameters: 124.44M
+2188caa8f5b7a55e 75 0.0645547240972519
+2188caa8f5b7a55e 150 0.08078421324491501
+2188caa8f5b7a55e 225 0.0906597501039505
+2188caa8f5b7a55e 300 0.0885756978392601
+number of parameters: 124.44M
+4e94f90ee4908733 75 0.09160869926214218
+4e94f90ee4908733 150 0.08073035955429077
+4e94f90ee4908733 225 0.08785752475261688
+4e94f90ee4908733 300 0.1004547843337059
+number of parameters: 124.44M
+52232e41e5873a50 75 0.06214901477098465
+52232e41e5873a50 150 0.06948901891708374
+52232e41e5873a50 225 0.08122075408697128
+52232e41e5873a50 300 0.08064250618219376

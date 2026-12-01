@@ -1,0 +1,2287 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R] /Count 18 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 4451 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(# Ax optimization: spam / fp32) Tj
+T*
+(Status: COMPLETE) Tj
+T*
+() Tj
+T*
+(Ax 1.3.1: 90 screening attempts at 1,200 examples and 25 full-budget attempts at 9,600 examples.) Tj
+T*
+(Top three full-budget candidates are confirmed across seeds 42/43/44 before held-out evaluation.) Tj
+T*
+(Batch 32 is available at the full budget; screening batches 4/8/16 divide 1,200 exactly.) Tj
+T*
+(Search uses continuous dropout/decay and log learning rate. Padded sequence length stays 128.) Tj
+T*
+(Each proposal, result, optimizer state and source/data/policy hash is retained. Failed trials consume) Tj
+T*
+(attempt budget.) Tj
+T*
+() Tj
+T*
+(## Numerical policy \(frozen before tuning\)) Tj
+T*
+({"exact_greedy_tokens_required": true, "fp16_kernel_atol": 0.005, "fp16_kernel_rtol": 0.01,) Tj
+T*
+("fp16_model_relative_l2": 0.005, "fp16_model_scaled_max": 0.01, "fp32_kernel_atol": 0.0003,) Tj
+T*
+("fp32_kernel_rtol": 0.0003, "fp32_model_atol": 0.0003, "fp32_model_rtol": 0.0003, "legacy_atol": 0.0003,) Tj
+T*
+("legacy_rtol": 0.0003, "reference": "FP64 attention on identical quantized Q/K/V; outputs cast to) Tj
+T*
+(original operand dtype", "scope": "Engineering acceptance limits, not universal error bounds or) Tj
+T*
+(statistical noninferiority guarantees", "task_metric_drop_max": 0.01, "validation_nll_increase_max":) Tj
+T*
+(0.01, "version": "fp64-attention-reference-v1"}) Tj
+T*
+(FP64 attention uses the same quantized Q/K/V, with output cast to the operand dtype.) Tj
+T*
+(The FP16 whole-model limits are normalized norms, not elementwise allclose tolerances.) Tj
+T*
+(The reference covers prefill logits; exact full greedy-token equality remains required for serving) Tj
+T*
+(eligibility.) Tj
+T*
+(The old eager/logit 3e-4 test is preserved separately in NUMERICAL_GATES.csv.) Tj
+T*
+(Kernel audit includes independent seeds, tile geometries, irregular lengths, decode offsets, scales, and) Tj
+T*
+(negative controls.) Tj
+T*
+(These engineering thresholds are not universal error guarantees. No test outcome changes them.) Tj
+T*
+() Tj
+T*
+(## Task quality) Tj
+T*
+(For each trained checkpoint, every serving state is compared to its eager/no-cache state.) Tj
+T*
+(Every seed must stay within 0.01 absolute primary metric loss and 0.01 validation-NLL increase.) Tj
+T*
+(These are descriptive acceptance margins, not statistical noninferiority confidence bounds.) Tj
+T*
+(Existing held-out splits are reused. No fresh-data generalization claim is made.) Tj
+T*
+(ELIGIBLE_COMPARISONS.csv suppresses ratios when numerical/token or task-quality gates fail.) Tj
+T*
+(All-off uses a different full-tuned checkpoint: its speed ratio alone does not establish equal task) Tj
+T*
+(quality.) Tj
+T*
+() Tj
+T*
+(## Ax-selected training configurations) Tj
+T*
+(off: {"batch": 8, "dropout": 0.1, "length": 128, "lr": 0.0001, "method": "full", "microbatch": 8, "rank":) Tj
+T*
+(32, "scale": 2.0, "targets": "all", "weight_decay": 0.1}) Tj
+T*
+(best: {"batch": 16, "dropout": 0.1, "length": 128, "lr": 0.0001, "method": "lora", "microbatch": 8,) Tj
+T*
+("rank": 32, "scale": 4.0, "targets": "all", "weight_decay": 0.0}) Tj
+T*
+(poor: {"batch": 4, "dropout": 0.07787397201504155, "length": 128, "lr": 0.00020982301906649, "method":) Tj
+T*
+("lora", "microbatch": 4, "rank": 32, "scale": 2.0, "targets": "all", "weight_decay": 0.0}) Tj
+T*
+() Tj
+T*
+(## Coverage) Tj
+T*
+({"actual": {"calibration": 2592, "confirmation": 2232, "quality": 93, "training": 9}, "ax_full_attempts":) Tj
+T*
+(25, "ax_screen_attempts": 90, "confirmation_status": {"ok": 2232}, "expected": {"calibration": 2592,) Tj
+T*
+("confirmation": 2232, "quality": 93, "training": 9}, "numerical_audit_passed": true,) Tj
+T*
+("quality_gate_passing_states": 31, "repetitions_ok": true, "status": "COMPLETE"}) Tj
+T*
+() Tj
+T*
+(## Quality acceptance by state) Tj
+T*
+({"attention": "off", "cache": "off", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "best", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "poor", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "off", "lora": "off", "max_metric_drop": 0.0,) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 1/18) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5214 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+("max_validation_nll_increase": 2.1132873381790596e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "best", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 2.1132873381790596e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "poor", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 2.1132873381790596e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "off", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.3639859390568443e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "best", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.3639859390568443e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "poor", "lora": "off", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.3639859390568443e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "off", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "best", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "poor", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "off", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.0736868717026171e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "best", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.0736868717026171e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "poor", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.0736868717026171e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "off", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.34351430459978e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "best", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.34351430459978e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "poor", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.34351430459978e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "joint_best", "cache": "joint_best", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.880846684787496e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "joint_poor", "cache": "joint_poor", "lora": "best", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 1.34351430459978e-07, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "off", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "best", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "off", "cache": "poor", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 0.0, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "off", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 9.149080146264588e-09, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "best", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 9.149080146264588e-09, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "best", "cache": "poor", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 9.149080146264588e-09, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "off", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": -8.583039744214371e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "best", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": -8.583039744214371e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "poor", "cache": "poor", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": -8.583039744214371e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "joint_best", "cache": "joint_best", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": 4.470639386466857e-09, "paired_seeds": 3, "passed": true}) Tj
+T*
+({"attention": "joint_poor", "cache": "joint_poor", "lora": "poor", "max_metric_drop": 0.0,) Tj
+T*
+("max_validation_nll_increase": -8.583039744214371e-08, "paired_seeds": 3, "passed": true}) Tj
+T*
+() Tj
+T*
+(## Detailed coverage and descriptive measurements) Tj
+T*
+(# Optimization matrix: spam / fp32) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 2/18) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4527 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(Status: COMPLETE) Tj
+T*
+() Tj
+T*
+(Design: 27 off/best/poor combinations plus four jointly selected attention/cache cases.) Tj
+T*
+(Best and poor are observed finite-grid choices. Training configurations were fixed from prior validation.) Tj
+T*
+(Poor LoRA was selected by worst seed-42 full-budget validation loss, then retrained on three seeds.) Tj
+T*
+(Off LoRA means the selected full-fine-tuning control; this is not an unadapted pretrained model.) Tj
+T*
+(Attention/cache best and poor are calibrated independently per checkpoint and workload; joint cases use) Tj
+T*
+(paired settings.) Tj
+T*
+(Calibration uses a distinct prompt stream and three timings; confirmation uses seven timings and three) Tj
+T*
+(training seeds.) Tj
+T*
+(Numerical eligibility uses the FP64-attention reference and exact eager/no-cache tokens; legacy logits) Tj
+T*
+(are diagnostic.) Tj
+T*
+(Failures remain diagnostic. Complete artifact coverage does not mean every optimization passed) Tj
+T*
+(correctness.) Tj
+T*
+(Task quality uses natural held-out examples with canonical serving choices \(batch 1, prompt 128, output) Tj
+T*
+(32\).) Tj
+T*
+(SMS is a one-step label task; its cache benefit is assessed only by synthetic serving workloads.) Tj
+T*
+(Timing SD within an allocation and variation across model seeds are not independent hardware) Tj
+T*
+(replications.) Tj
+T*
+(Original data splits are reused; full/LoRA inherited tuning search budgets are unequal.) Tj
+T*
+() Tj
+T*
+(Coverage: {"actual": {"calibration": 2592, "confirmation": 2232, "quality": 93, "training": 9},) Tj
+T*
+("confirmation_status": {"ok": 2232}, "expected": {"calibration": 2592, "confirmation": 2232, "quality":) Tj
+T*
+(93, "training": 9}, "repetitions_ok": true, "status": "COMPLETE"}) Tj
+T*
+() Tj
+T*
+(## Task quality by state \(mean across available seeds\)) Tj
+T*
+() Tj
+T*
+(LoRA / Attention / Cache | seeds | metrics) Tj
+T*
+(best / best / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / best / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / best / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / joint_best / joint_best | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171,) Tj
+T*
+(spam_precision=0.95496, spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171,) Tj
+T*
+(spam_precision=0.95496, spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / off / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / off / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / off / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / poor / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / poor / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(best / poor / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.97171, spam_precision=0.95496,) Tj
+T*
+(spam_recall=0.94982, spam_f1=0.95143, label_nll=0.050281) Tj
+T*
+(off / best / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / best / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / best / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / off / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 3/18) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4304 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(off / off / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / off / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / poor / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / poor / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(off / poor / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.96708, spam_precision=0.96465,) Tj
+T*
+(spam_recall=0.93907, spam_f1=0.95127, label_nll=0.071707) Tj
+T*
+(poor / best / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / best / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / best / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779,) Tj
+T*
+(spam_precision=0.94308, spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779,) Tj
+T*
+(spam_precision=0.94308, spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / off / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / off / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / off / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / poor / best | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / poor / off | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+(poor / poor / poor | 3/3 | accuracy=0.98833, balanced_accuracy=0.9779, spam_precision=0.94308,) Tj
+T*
+(spam_recall=0.96416, spam_f1=0.95248, label_nll=0.051541) Tj
+T*
+() Tj
+T*
+(## Confirmation by workload) Tj
+T*
+() Tj
+T*
+(Latency and peak memory are medians across seed medians. Speed ratio uses the all-off control.) Tj
+T*
+(Each row reports passing seeds; partial passing coverage cannot support a blanket speed claim.) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 32, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 309.329 | 776.786 | 0.639) Tj
+T*
+(best / best / off | 3/3 | 301.441 | 705.976 | 0.656) Tj
+T*
+(best / best / poor | 3/3 | 298.069 | 710.905 | 0.663) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 297.483 | 710.905 | 0.664) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 308.653 | 776.786 | 0.638) Tj
+T*
+(best / off / best | 3/3 | 318.062 | 776.786 | 0.618) Tj
+T*
+(best / off / off | 3/3 | 312.829 | 705.976 | 0.631) Tj
+T*
+(best / off / poor | 3/3 | 319.533 | 710.905 | 0.618) Tj
+T*
+(best / poor / best | 3/3 | 308.954 | 776.786 | 0.639) Tj
+T*
+(best / poor / off | 3/3 | 301.435 | 705.976 | 0.655) Tj
+T*
+(best / poor / poor | 3/3 | 297.508 | 710.905 | 0.664) Tj
+T*
+(off / best / best | 3/3 | 189.871 | 757.286 | 1.036) Tj
+T*
+(off / best / off | 3/3 | 183.005 | 687.476 | 1.079) Tj
+T*
+(off / best / poor | 3/3 | 190.426 | 689.715 | 1.035) Tj
+T*
+(off / off / best | 3/3 | 203.561 | 757.286 | 0.970) Tj
+T*
+(off / off / off | 3/3 | 197.531 | 687.476 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 202.132 | 689.715 | 0.975) Tj
+T*
+(off / poor / best | 3/3 | 190.292 | 757.286 | 1.035) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 4/18) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 3596 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(off / poor / off | 3/3 | 190.188 | 687.476 | 1.038) Tj
+T*
+(off / poor / poor | 3/3 | 190.051 | 689.715 | 1.037) Tj
+T*
+(poor / best / best | 3/3 | 309.263 | 776.786 | 0.639) Tj
+T*
+(poor / best / off | 3/3 | 301.276 | 705.976 | 0.656) Tj
+T*
+(poor / best / poor | 3/3 | 297.110 | 710.905 | 0.665) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 298.000 | 710.905 | 0.663) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 308.192 | 708.215 | 0.641) Tj
+T*
+(poor / off / best | 3/3 | 319.385 | 776.786 | 0.618) Tj
+T*
+(poor / off / off | 3/3 | 312.298 | 705.976 | 0.633) Tj
+T*
+(poor / off / poor | 3/3 | 319.573 | 710.905 | 0.619) Tj
+T*
+(poor / poor / best | 3/3 | 309.085 | 776.786 | 0.639) Tj
+T*
+(poor / poor / off | 3/3 | 302.037 | 705.976 | 0.654) Tj
+T*
+(poor / poor / poor | 3/3 | 297.724 | 710.905 | 0.663) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 32, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 613.846 | 776.786 | 0.637) Tj
+T*
+(best / best / off | 3/3 | 601.839 | 711.587 | 0.650) Tj
+T*
+(best / best / poor | 3/3 | 589.967 | 715.406 | 0.662) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 592.606 | 715.406 | 0.661) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 613.837 | 710.466 | 0.637) Tj
+T*
+(best / off / best | 3/3 | 635.332 | 776.786 | 0.615) Tj
+T*
+(best / off / off | 3/3 | 623.171 | 711.587 | 0.627) Tj
+T*
+(best / off / poor | 3/3 | 634.694 | 715.406 | 0.616) Tj
+T*
+(best / poor / best | 3/3 | 614.450 | 776.786 | 0.636) Tj
+T*
+(best / poor / off | 3/3 | 649.911 | 711.587 | 0.601) Tj
+T*
+(best / poor / poor | 3/3 | 591.165 | 715.406 | 0.663) Tj
+T*
+(off / best / best | 3/3 | 351.824 | 696.906 | 1.112) Tj
+T*
+(off / best / off | 3/3 | 363.979 | 692.837 | 1.077) Tj
+T*
+(off / best / poor | 3/3 | 376.527 | 691.966 | 1.038) Tj
+T*
+(off / off / best | 3/3 | 401.916 | 696.906 | 0.972) Tj
+T*
+(off / off / off | 3/3 | 390.850 | 692.837 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 401.538 | 691.966 | 0.974) Tj
+T*
+(off / poor / best | 3/3 | 351.785 | 696.906 | 1.112) Tj
+T*
+(off / poor / off | 3/3 | 482.832 | 692.837 | 0.809) Tj
+T*
+(off / poor / poor | 3/3 | 378.695 | 691.966 | 1.036) Tj
+T*
+(poor / best / best | 3/3 | 590.754 | 715.406 | 0.662) Tj
+T*
+(poor / best / off | 3/3 | 601.091 | 711.587 | 0.650) Tj
+T*
+(poor / best / poor | 3/3 | 614.030 | 776.786 | 0.637) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 590.649 | 715.406 | 0.662) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 614.167 | 710.466 | 0.636) Tj
+T*
+(poor / off / best | 3/3 | 635.128 | 715.406 | 0.615) Tj
+T*
+(poor / off / off | 3/3 | 624.478 | 711.587 | 0.626) Tj
+T*
+(poor / off / poor | 3/3 | 635.008 | 776.786 | 0.616) Tj
+T*
+(poor / poor / best | 3/3 | 591.077 | 715.406 | 0.661) Tj
+T*
+(poor / poor / off | 3/3 | 650.076 | 711.587 | 0.601) Tj
+T*
+(poor / poor / poor | 3/3 | 614.120 | 776.786 | 0.636) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 128, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 298.310 | 735.314 | 0.732) Tj
+T*
+(best / best / off | 3/3 | 301.567 | 712.714 | 0.724) Tj
+T*
+(best / best / poor | 3/3 | 308.943 | 784.975 | 0.707) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 297.631 | 735.314 | 0.734) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 309.720 | 723.155 | 0.705) Tj
+T*
+(best / off / best | 3/3 | 318.624 | 735.314 | 0.685) Tj
+T*
+(best / off / off | 3/3 | 312.790 | 712.714 | 0.698) Tj
+T*
+(best / off / poor | 3/3 | 319.419 | 784.975 | 0.684) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 5/18) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 3568 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(best / poor / best | 3/3 | 297.939 | 735.314 | 0.733) Tj
+T*
+(best / poor / off | 3/3 | 586.825 | 712.714 | 0.372) Tj
+T*
+(best / poor / poor | 3/3 | 308.011 | 784.975 | 0.709) Tj
+T*
+(off / best / best | 3/3 | 189.232 | 765.225 | 1.154) Tj
+T*
+(off / best / off | 3/3 | 229.874 | 694.214 | 0.949) Tj
+T*
+(off / best / poor | 3/3 | 189.172 | 704.405 | 1.154) Tj
+T*
+(off / off / best | 3/3 | 202.101 | 765.225 | 1.080) Tj
+T*
+(off / off / off | 3/3 | 218.347 | 694.214 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 202.275 | 704.405 | 1.079) Tj
+T*
+(off / poor / best | 3/3 | 188.803 | 765.225 | 1.157) Tj
+T*
+(off / poor / off | 3/3 | 536.863 | 694.214 | 0.407) Tj
+T*
+(off / poor / poor | 3/3 | 189.178 | 704.405 | 1.154) Tj
+T*
+(poor / best / best | 3/3 | 308.793 | 784.975 | 0.707) Tj
+T*
+(poor / best / off | 3/3 | 301.552 | 712.714 | 0.724) Tj
+T*
+(poor / best / poor | 3/3 | 309.805 | 723.155 | 0.705) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 297.478 | 735.314 | 0.734) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 310.003 | 723.155 | 0.704) Tj
+T*
+(poor / off / best | 3/3 | 319.508 | 784.975 | 0.684) Tj
+T*
+(poor / off / off | 3/3 | 312.677 | 712.714 | 0.698) Tj
+T*
+(poor / off / poor | 3/3 | 318.958 | 723.155 | 0.685) Tj
+T*
+(poor / poor / best | 3/3 | 309.049 | 784.975 | 0.707) Tj
+T*
+(poor / poor / off | 3/3 | 586.205 | 712.714 | 0.373) Tj
+T*
+(poor / poor / poor | 3/3 | 309.882 | 723.155 | 0.705) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 128, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 613.458 | 784.975 | 0.730) Tj
+T*
+(best / best / off | 3/3 | 604.365 | 714.515 | 0.741) Tj
+T*
+(best / best / poor | 3/3 | 617.141 | 725.405 | 0.726) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 591.943 | 735.314 | 0.757) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 615.374 | 725.405 | 0.728) Tj
+T*
+(best / off / best | 3/3 | 637.821 | 784.975 | 0.702) Tj
+T*
+(best / off / off | 3/3 | 630.131 | 714.515 | 0.711) Tj
+T*
+(best / off / poor | 3/3 | 634.541 | 725.405 | 0.706) Tj
+T*
+(best / poor / best | 3/3 | 615.048 | 784.975 | 0.728) Tj
+T*
+(best / poor / off | 3/3 | 1290.350 | 714.515 | 0.347) Tj
+T*
+(best / poor / poor | 3/3 | 616.678 | 725.405 | 0.726) Tj
+T*
+(off / best / best | 3/3 | 375.039 | 765.225 | 1.195) Tj
+T*
+(off / best / off | 3/3 | 480.184 | 695.729 | 0.933) Tj
+T*
+(off / best / poor | 3/3 | 352.154 | 715.564 | 1.272) Tj
+T*
+(off / off / best | 3/3 | 399.770 | 765.225 | 1.121) Tj
+T*
+(off / off / off | 3/3 | 447.978 | 695.729 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 401.226 | 715.564 | 1.117) Tj
+T*
+(off / poor / best | 3/3 | 375.494 | 765.225 | 1.193) Tj
+T*
+(off / poor / off | 3/3 | 1194.671 | 695.729 | 0.375) Tj
+T*
+(off / poor / poor | 3/3 | 352.925 | 715.564 | 1.269) Tj
+T*
+(poor / best / best | 3/3 | 615.363 | 725.405 | 0.728) Tj
+T*
+(poor / best / off | 3/3 | 606.682 | 714.515 | 0.738) Tj
+T*
+(poor / best / poor | 3/3 | 592.222 | 735.314 | 0.757) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 591.252 | 735.314 | 0.758) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 614.458 | 725.405 | 0.729) Tj
+T*
+(poor / off / best | 3/3 | 634.619 | 725.405 | 0.706) Tj
+T*
+(poor / off / off | 3/3 | 624.738 | 714.515 | 0.717) Tj
+T*
+(poor / off / poor | 3/3 | 634.137 | 735.314 | 0.707) Tj
+T*
+(poor / poor / best | 3/3 | 615.317 | 725.405 | 0.728) Tj
+T*
+(poor / poor / off | 3/3 | 1292.416 | 714.515 | 0.347) Tj
+T*
+(poor / poor / poor | 3/3 | 591.795 | 735.314 | 0.757) Tj
+T*
+() Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 6/18) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 3627 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(Batch 1, prompt 512, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 298.488 | 801.264 | 2.016) Tj
+T*
+(best / best / off | 3/3 | 836.963 | 740.931 | 0.719) Tj
+T*
+(best / best / poor | 3/3 | 310.684 | 779.404 | 1.937) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 298.206 | 801.264 | 2.018) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 311.551 | 779.404 | 1.932) Tj
+T*
+(best / off / best | 3/3 | 320.395 | 799.773 | 1.878) Tj
+T*
+(best / off / off | 3/3 | 680.361 | 742.482 | 0.885) Tj
+T*
+(best / off / poor | 3/3 | 320.828 | 782.358 | 1.874) Tj
+T*
+(best / poor / best | 3/3 | 298.366 | 801.264 | 2.017) Tj
+T*
+(best / poor / off | 3/3 | 3568.141 | 740.931 | 0.169) Tj
+T*
+(best / poor / poor | 3/3 | 310.703 | 779.404 | 1.937) Tj
+T*
+(off / best / best | 3/3 | 187.698 | 758.846 | 3.206) Tj
+T*
+(off / best / off | 3/3 | 756.621 | 721.544 | 0.795) Tj
+T*
+(off / best / poor | 3/3 | 188.288 | 790.984 | 3.196) Tj
+T*
+(off / off / best | 3/3 | 200.140 | 762.551 | 3.004) Tj
+T*
+(off / off / off | 3/3 | 601.831 | 724.234 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 199.850 | 793.484 | 3.008) Tj
+T*
+(off / poor / best | 3/3 | 187.511 | 758.846 | 3.210) Tj
+T*
+(off / poor / off | 3/3 | 3487.488 | 721.544 | 0.172) Tj
+T*
+(off / poor / poor | 3/3 | 188.006 | 790.984 | 3.201) Tj
+T*
+(poor / best / best | 3/3 | 297.840 | 801.264 | 2.021) Tj
+T*
+(poor / best / off | 3/3 | 836.640 | 740.931 | 0.720) Tj
+T*
+(poor / best / poor | 3/3 | 310.882 | 811.234 | 1.936) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 298.779 | 801.264 | 2.014) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 313.466 | 811.234 | 1.920) Tj
+T*
+(poor / off / best | 3/3 | 322.158 | 799.773 | 1.867) Tj
+T*
+(poor / off / off | 3/3 | 680.159 | 742.482 | 0.885) Tj
+T*
+(poor / off / poor | 3/3 | 320.815 | 813.234 | 1.874) Tj
+T*
+(poor / poor / best | 3/3 | 298.281 | 801.264 | 2.018) Tj
+T*
+(poor / poor / off | 3/3 | 3562.346 | 740.931 | 0.169) Tj
+T*
+(poor / poor / poor | 3/3 | 311.215 | 811.234 | 1.934) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 512, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 592.584 | 801.264 | 2.082) Tj
+T*
+(best / best / off | 3/3 | 1713.720 | 741.146 | 0.720) Tj
+T*
+(best / best / poor | 3/3 | 620.000 | 811.234 | 1.990) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 593.068 | 801.264 | 2.080) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 618.859 | 781.097 | 1.993) Tj
+T*
+(best / off / best | 3/3 | 634.962 | 799.773 | 1.943) Tj
+T*
+(best / off / off | 3/3 | 1390.822 | 746.435 | 0.887) Tj
+T*
+(best / off / poor | 3/3 | 637.626 | 813.234 | 1.934) Tj
+T*
+(best / poor / best | 3/3 | 592.618 | 801.264 | 2.081) Tj
+T*
+(best / poor / off | 3/3 | 7474.516 | 741.146 | 0.165) Tj
+T*
+(best / poor / poor | 3/3 | 620.720 | 811.234 | 1.987) Tj
+T*
+(off / best / best | 3/3 | 348.624 | 780.389 | 3.538) Tj
+T*
+(off / best / off | 3/3 | 1553.960 | 722.134 | 0.793) Tj
+T*
+(off / best / poor | 3/3 | 374.297 | 790.984 | 3.296) Tj
+T*
+(off / off / best | 3/3 | 397.863 | 778.916 | 3.099) Tj
+T*
+(off / off / off | 3/3 | 1233.506 | 728.550 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 398.265 | 793.484 | 3.096) Tj
+T*
+(off / poor / best | 3/3 | 348.865 | 780.389 | 3.536) Tj
+T*
+(off / poor / off | 3/3 | 7324.361 | 722.134 | 0.168) Tj
+T*
+(off / poor / poor | 3/3 | 373.849 | 790.984 | 3.299) Tj
+T*
+(poor / best / best | 3/3 | 592.116 | 801.264 | 2.083) Tj
+T*
+(poor / best / off | 3/3 | 1709.975 | 741.146 | 0.721) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 7/18) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3614 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(poor / best / poor | 3/3 | 617.569 | 781.097 | 1.997) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 591.019 | 801.264 | 2.087) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 619.363 | 811.234 | 1.991) Tj
+T*
+(poor / off / best | 3/3 | 634.889 | 799.773 | 1.942) Tj
+T*
+(poor / off / off | 3/3 | 1389.692 | 746.435 | 0.888) Tj
+T*
+(poor / off / poor | 3/3 | 638.472 | 784.151 | 1.932) Tj
+T*
+(poor / poor / best | 3/3 | 592.153 | 801.264 | 2.083) Tj
+T*
+(poor / poor / off | 3/3 | 7468.715 | 741.146 | 0.165) Tj
+T*
+(poor / poor / poor | 3/3 | 618.551 | 781.097 | 1.993) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 896, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 332.048 | 832.368 | 3.456) Tj
+T*
+(best / best / off | 3/3 | 1719.277 | 762.680 | 0.668) Tj
+T*
+(best / best / poor | 3/3 | 319.761 | 859.707 | 3.589) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 323.182 | 859.707 | 3.551) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 355.598 | 832.368 | 3.228) Tj
+T*
+(best / off / best | 3/3 | 326.682 | 868.493 | 3.513) Tj
+T*
+(best / off / off | 3/3 | 1264.224 | 801.773 | 0.908) Tj
+T*
+(best / off / poor | 3/3 | 327.606 | 881.008 | 3.503) Tj
+T*
+(best / poor / best | 3/3 | 335.304 | 832.368 | 3.423) Tj
+T*
+(best / poor / off | 3/3 | 9305.107 | 762.680 | 0.123) Tj
+T*
+(best / poor / poor | 3/3 | 322.315 | 859.707 | 3.561) Tj
+T*
+(off / best / best | 3/3 | 208.800 | 814.868 | 5.497) Tj
+T*
+(off / best / off | 3/3 | 1604.568 | 743.190 | 0.715) Tj
+T*
+(off / best / poor | 3/3 | 196.463 | 841.207 | 5.842) Tj
+T*
+(off / off / best | 3/3 | 207.702 | 850.868 | 5.526) Tj
+T*
+(off / off / off | 3/3 | 1146.886 | 784.262 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 208.602 | 862.508 | 5.502) Tj
+T*
+(off / poor / best | 3/3 | 211.461 | 814.868 | 5.428) Tj
+T*
+(off / poor / off | 3/3 | 9198.750 | 743.190 | 0.125) Tj
+T*
+(off / poor / poor | 3/3 | 199.046 | 841.207 | 5.766) Tj
+T*
+(poor / best / best | 3/3 | 331.837 | 824.672 | 3.459) Tj
+T*
+(poor / best / off | 3/3 | 1719.934 | 762.680 | 0.667) Tj
+T*
+(poor / best / poor | 3/3 | 332.505 | 832.368 | 3.452) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 319.705 | 859.707 | 3.590) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 355.139 | 824.672 | 3.229) Tj
+T*
+(poor / off / best | 3/3 | 326.930 | 862.127 | 3.508) Tj
+T*
+(poor / off / off | 3/3 | 1262.589 | 801.773 | 0.908) Tj
+T*
+(poor / off / poor | 3/3 | 326.931 | 868.493 | 3.511) Tj
+T*
+(poor / poor / best | 3/3 | 334.840 | 824.672 | 3.428) Tj
+T*
+(poor / poor / off | 3/3 | 9300.378 | 762.680 | 0.123) Tj
+T*
+(poor / poor / poor | 3/3 | 334.897 | 832.368 | 3.426) Tj
+T*
+() Tj
+T*
+(Batch 1, prompt 896, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 614.306 | 859.707 | 3.792) Tj
+T*
+(best / best / off | 3/3 | 3508.179 | 766.371 | 0.664) Tj
+T*
+(best / best / poor | 3/3 | 640.550 | 832.368 | 3.637) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 612.676 | 859.707 | 3.802) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 662.919 | 832.368 | 3.514) Tj
+T*
+(best / off / best | 3/3 | 643.938 | 881.008 | 3.613) Tj
+T*
+(best / off / off | 3/3 | 2572.249 | 806.687 | 0.905) Tj
+T*
+(best / off / poor | 3/3 | 647.201 | 868.493 | 3.595) Tj
+T*
+(best / poor / best | 3/3 | 616.322 | 859.707 | 3.780) Tj
+T*
+(best / poor / off | 3/3 | 19187.065 | 766.371 | 0.121) Tj
+T*
+(best / poor / poor | 3/3 | 641.806 | 832.368 | 3.630) Tj
+T*
+(off / best / best | 3/3 | 395.315 | 814.868 | 5.893) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 8/18) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 3575 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(off / best / off | 3/3 | 3275.253 | 748.937 | 0.711) Tj
+T*
+(off / best / poor | 3/3 | 394.925 | 812.356 | 5.895) Tj
+T*
+(off / off / best | 3/3 | 407.818 | 850.868 | 5.712) Tj
+T*
+(off / off / off | 3/3 | 2326.515 | 788.824 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 413.479 | 845.315 | 5.627) Tj
+T*
+(off / poor / best | 3/3 | 397.756 | 814.868 | 5.856) Tj
+T*
+(off / poor / off | 3/3 | 18962.031 | 748.937 | 0.123) Tj
+T*
+(off / poor / poor | 3/3 | 397.751 | 812.356 | 5.857) Tj
+T*
+(poor / best / best | 3/3 | 638.984 | 832.368 | 3.641) Tj
+T*
+(poor / best / off | 3/3 | 3508.430 | 766.371 | 0.663) Tj
+T*
+(poor / best / poor | 3/3 | 639.052 | 827.809 | 3.643) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 615.722 | 859.707 | 3.783) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 662.153 | 832.368 | 3.514) Tj
+T*
+(poor / off / best | 3/3 | 646.410 | 868.493 | 3.599) Tj
+T*
+(poor / off / off | 3/3 | 2567.762 | 806.687 | 0.907) Tj
+T*
+(poor / off / poor | 3/3 | 646.638 | 864.702 | 3.598) Tj
+T*
+(poor / poor / best | 3/3 | 642.967 | 832.368 | 3.618) Tj
+T*
+(poor / poor / off | 3/3 | 19172.238 | 766.371 | 0.121) Tj
+T*
+(poor / poor / poor | 3/3 | 641.492 | 827.809 | 3.627) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 32, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 308.750 | 730.563 | 0.748) Tj
+T*
+(best / best / off | 3/3 | 308.351 | 719.333 | 0.749) Tj
+T*
+(best / best / poor | 3/3 | 304.557 | 739.594 | 0.759) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 304.150 | 739.594 | 0.760) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 310.297 | 730.563 | 0.745) Tj
+T*
+(best / off / best | 3/3 | 322.855 | 730.563 | 0.716) Tj
+T*
+(best / off / off | 3/3 | 327.249 | 719.333 | 0.707) Tj
+T*
+(best / off / poor | 3/3 | 327.281 | 739.594 | 0.706) Tj
+T*
+(best / poor / best | 3/3 | 308.089 | 730.563 | 0.750) Tj
+T*
+(best / poor / off | 3/3 | 369.741 | 719.333 | 0.626) Tj
+T*
+(best / poor / poor | 3/3 | 301.933 | 739.594 | 0.765) Tj
+T*
+(off / best / best | 3/3 | 197.181 | 982.094 | 1.172) Tj
+T*
+(off / best / off | 3/3 | 224.952 | 700.896 | 1.029) Tj
+T*
+(off / best / poor | 3/3 | 190.741 | 721.094 | 1.211) Tj
+T*
+(off / off / best | 3/3 | 210.967 | 982.094 | 1.095) Tj
+T*
+(off / off / off | 3/3 | 231.452 | 700.896 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 215.564 | 721.094 | 1.072) Tj
+T*
+(off / poor / best | 3/3 | 197.601 | 982.094 | 1.169) Tj
+T*
+(off / poor / off | 3/3 | 317.630 | 700.896 | 0.729) Tj
+T*
+(off / poor / poor | 3/3 | 190.902 | 721.094 | 1.212) Tj
+T*
+(poor / best / best | 3/3 | 308.722 | 1000.844 | 0.750) Tj
+T*
+(poor / best / off | 3/3 | 306.602 | 719.333 | 0.755) Tj
+T*
+(poor / best / poor | 3/3 | 302.996 | 739.594 | 0.764) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 303.580 | 739.594 | 0.762) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 308.733 | 730.563 | 0.750) Tj
+T*
+(poor / off / best | 3/3 | 321.176 | 1000.844 | 0.721) Tj
+T*
+(poor / off / off | 3/3 | 327.787 | 719.333 | 0.706) Tj
+T*
+(poor / off / poor | 3/3 | 326.452 | 739.594 | 0.709) Tj
+T*
+(poor / poor / best | 3/3 | 308.462 | 1000.844 | 0.750) Tj
+T*
+(poor / poor / off | 3/3 | 369.500 | 719.333 | 0.626) Tj
+T*
+(poor / poor / poor | 3/3 | 303.249 | 739.594 | 0.763) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 32, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 612.664 | 748.548 | 0.922) Tj
+T*
+(best / best / off | 3/3 | 691.325 | 731.738 | 0.817) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 9/18) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 3651 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(best / best / poor | 3/3 | 597.062 | 771.491 | 0.946) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 596.258 | 771.491 | 0.948) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 613.226 | 1000.845 | 0.921) Tj
+T*
+(best / off / best | 3/3 | 636.166 | 748.548 | 0.888) Tj
+T*
+(best / off / off | 3/3 | 720.529 | 731.738 | 0.784) Tj
+T*
+(best / off / poor | 3/3 | 644.163 | 771.491 | 0.877) Tj
+T*
+(best / poor / best | 3/3 | 612.115 | 748.548 | 0.923) Tj
+T*
+(best / poor / off | 3/3 | 930.628 | 731.738 | 0.608) Tj
+T*
+(best / poor / poor | 3/3 | 596.621 | 771.491 | 0.947) Tj
+T*
+(off / best / best | 3/3 | 392.042 | 982.095 | 1.441) Tj
+T*
+(off / best / off | 3/3 | 553.280 | 712.988 | 1.022) Tj
+T*
+(off / best / poor | 3/3 | 374.266 | 752.538 | 1.510) Tj
+T*
+(off / off / best | 3/3 | 417.536 | 982.095 | 1.353) Tj
+T*
+(off / off / off | 3/3 | 565.459 | 712.988 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 425.235 | 752.538 | 1.329) Tj
+T*
+(off / poor / best | 3/3 | 390.875 | 982.095 | 1.446) Tj
+T*
+(off / poor / off | 3/3 | 820.703 | 712.988 | 0.689) Tj
+T*
+(off / poor / poor | 3/3 | 373.724 | 752.538 | 1.512) Tj
+T*
+(poor / best / best | 3/3 | 615.230 | 1000.845 | 0.920) Tj
+T*
+(poor / best / off | 3/3 | 692.506 | 731.738 | 0.817) Tj
+T*
+(poor / best / poor | 3/3 | 600.393 | 771.491 | 0.943) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 600.097 | 771.491 | 0.943) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 614.149 | 748.548 | 0.922) Tj
+T*
+(poor / off / best | 3/3 | 639.036 | 1000.845 | 0.886) Tj
+T*
+(poor / off / off | 3/3 | 721.176 | 731.738 | 0.785) Tj
+T*
+(poor / off / poor | 3/3 | 646.583 | 771.491 | 0.875) Tj
+T*
+(poor / poor / best | 3/3 | 615.161 | 1000.845 | 0.920) Tj
+T*
+(poor / poor / off | 3/3 | 931.540 | 731.738 | 0.607) Tj
+T*
+(poor / poor / poor | 3/3 | 600.394 | 771.491 | 0.943) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 128, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 307.071 | 783.835 | 1.831) Tj
+T*
+(best / best / off | 3/3 | 617.959 | 743.933 | 0.911) Tj
+T*
+(best / best / poor | 3/3 | 296.797 | 803.618 | 1.894) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 297.899 | 803.618 | 1.887) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 308.316 | 1026.257 | 1.823) Tj
+T*
+(best / off / best | 3/3 | 318.293 | 783.608 | 1.766) Tj
+T*
+(best / off / off | 3/3 | 644.973 | 743.933 | 0.872) Tj
+T*
+(best / off / poor | 3/3 | 320.848 | 803.618 | 1.752) Tj
+T*
+(best / poor / best | 3/3 | 308.270 | 783.835 | 1.823) Tj
+T*
+(best / poor / off | 3/3 | 1016.298 | 743.933 | 0.554) Tj
+T*
+(best / poor / poor | 3/3 | 297.001 | 803.618 | 1.893) Tj
+T*
+(off / best / best | 3/3 | 196.575 | 1006.507 | 2.860) Tj
+T*
+(off / best / off | 3/3 | 536.239 | 725.433 | 1.050) Tj
+T*
+(off / best / poor | 3/3 | 185.931 | 782.743 | 3.023) Tj
+T*
+(off / off / best | 3/3 | 209.443 | 1006.507 | 2.684) Tj
+T*
+(off / off / off | 3/3 | 562.142 | 725.433 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 211.309 | 782.743 | 2.660) Tj
+T*
+(off / poor / best | 3/3 | 195.927 | 1006.507 | 2.869) Tj
+T*
+(off / poor / off | 3/3 | 928.901 | 725.433 | 0.605) Tj
+T*
+(off / poor / poor | 3/3 | 185.988 | 782.743 | 3.022) Tj
+T*
+(poor / best / best | 3/3 | 308.905 | 783.835 | 1.823) Tj
+T*
+(poor / best / off | 3/3 | 617.208 | 743.933 | 0.911) Tj
+T*
+(poor / best / poor | 3/3 | 299.090 | 803.618 | 1.882) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 299.635 | 803.618 | 1.879) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 309.435 | 783.835 | 1.819) Tj
+T*
+(poor / off / best | 3/3 | 320.677 | 783.608 | 1.756) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 10/18) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 3597 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(poor / off / off | 3/3 | 646.077 | 743.933 | 0.871) Tj
+T*
+(poor / off / poor | 3/3 | 322.839 | 803.618 | 1.744) Tj
+T*
+(poor / poor / best | 3/3 | 309.210 | 783.835 | 1.821) Tj
+T*
+(poor / poor / off | 3/3 | 1017.584 | 743.933 | 0.553) Tj
+T*
+(poor / poor / poor | 3/3 | 299.240 | 803.618 | 1.881) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 128, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 614.976 | 1026.258 | 2.026) Tj
+T*
+(best / best / off | 3/3 | 1371.370 | 751.505 | 0.912) Tj
+T*
+(best / best / poor | 3/3 | 595.288 | 811.933 | 2.093) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 593.785 | 811.933 | 2.098) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 613.708 | 792.188 | 2.030) Tj
+T*
+(best / off / best | 3/3 | 634.908 | 1026.258 | 1.962) Tj
+T*
+(best / off / off | 3/3 | 1421.074 | 751.505 | 0.876) Tj
+T*
+(best / off / poor | 3/3 | 638.721 | 811.933 | 1.950) Tj
+T*
+(best / poor / best | 3/3 | 614.447 | 1026.258 | 2.027) Tj
+T*
+(best / poor / off | 3/3 | 2281.177 | 751.505 | 0.546) Tj
+T*
+(best / poor / poor | 3/3 | 596.416 | 811.933 | 2.089) Tj
+T*
+(off / best / best | 3/3 | 388.949 | 1006.508 | 3.216) Tj
+T*
+(off / best / off | 3/3 | 1196.914 | 733.403 | 1.043) Tj
+T*
+(off / best / poor | 3/3 | 368.123 | 793.921 | 3.397) Tj
+T*
+(off / off / best | 3/3 | 417.304 | 1006.508 | 2.997) Tj
+T*
+(off / off / off | 3/3 | 1245.773 | 733.403 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 420.059 | 793.921 | 2.977) Tj
+T*
+(off / poor / best | 3/3 | 389.482 | 1006.508 | 3.211) Tj
+T*
+(off / poor / off | 3/3 | 2102.882 | 733.403 | 0.593) Tj
+T*
+(off / poor / poor | 3/3 | 367.434 | 793.921 | 3.404) Tj
+T*
+(poor / best / best | 3/3 | 618.976 | 792.188 | 2.016) Tj
+T*
+(poor / best / off | 3/3 | 1370.385 | 751.505 | 0.912) Tj
+T*
+(poor / best / poor | 3/3 | 595.640 | 811.933 | 2.091) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 595.260 | 811.933 | 2.093) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 616.984 | 792.188 | 2.019) Tj
+T*
+(poor / off / best | 3/3 | 639.296 | 792.188 | 1.952) Tj
+T*
+(poor / off / off | 3/3 | 1421.837 | 751.505 | 0.876) Tj
+T*
+(poor / off / poor | 3/3 | 641.229 | 811.933 | 1.948) Tj
+T*
+(poor / poor / best | 3/3 | 616.846 | 792.188 | 2.020) Tj
+T*
+(poor / poor / off | 3/3 | 2279.628 | 751.505 | 0.546) Tj
+T*
+(poor / poor / poor | 3/3 | 596.510 | 811.933 | 2.088) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 512, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 348.958 | 984.264 | 6.651) Tj
+T*
+(best / best / off | 3/3 | 2346.309 | 842.146 | 0.989) Tj
+T*
+(best / best / poor | 3/3 | 338.810 | 1065.751 | 6.850) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 339.311 | 1065.751 | 6.840) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 355.951 | 984.264 | 6.520) Tj
+T*
+(best / off / best | 3/3 | 362.825 | 995.264 | 6.397) Tj
+T*
+(best / off / off | 3/3 | 2575.633 | 852.790 | 0.900) Tj
+T*
+(best / off / poor | 3/3 | 366.142 | 1065.751 | 6.339) Tj
+T*
+(best / poor / best | 3/3 | 349.377 | 984.264 | 6.643) Tj
+T*
+(best / poor / off | 3/3 | 5973.712 | 842.146 | 0.389) Tj
+T*
+(best / poor / poor | 3/3 | 339.958 | 1065.751 | 6.827) Tj
+T*
+(off / best / best | 3/3 | 230.816 | 965.674 | 10.075) Tj
+T*
+(off / best / off | 3/3 | 2096.729 | 822.759 | 1.107) Tj
+T*
+(off / best / poor | 3/3 | 221.105 | 1046.263 | 10.517) Tj
+T*
+(off / off / best | 3/3 | 246.098 | 977.674 | 9.449) Tj
+T*
+(off / off / off | 3/3 | 2320.924 | 835.224 | 1.000) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 11/18) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 3657 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(off / off / poor | 3/3 | 249.090 | 1046.263 | 9.336) Tj
+T*
+(off / poor / best | 3/3 | 231.472 | 965.674 | 10.046) Tj
+T*
+(off / poor / off | 3/3 | 5719.385 | 822.759 | 0.406) Tj
+T*
+(off / poor / poor | 3/3 | 221.849 | 1046.263 | 10.482) Tj
+T*
+(poor / best / best | 3/3 | 352.462 | 1119.908 | 6.585) Tj
+T*
+(poor / best / off | 3/3 | 2355.635 | 842.146 | 0.985) Tj
+T*
+(poor / best / poor | 3/3 | 340.030 | 1065.751 | 6.830) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 340.285 | 1065.751 | 6.821) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 357.513 | 1119.908 | 6.505) Tj
+T*
+(poor / off / best | 3/3 | 364.314 | 1130.908 | 6.383) Tj
+T*
+(poor / off / off | 3/3 | 2574.219 | 852.790 | 0.900) Tj
+T*
+(poor / off / poor | 3/3 | 371.414 | 1065.751 | 6.237) Tj
+T*
+(poor / poor / best | 3/3 | 351.472 | 1119.908 | 6.613) Tj
+T*
+(poor / poor / off | 3/3 | 5971.447 | 842.146 | 0.389) Tj
+T*
+(poor / poor / poor | 3/3 | 340.423 | 1065.751 | 6.818) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 512, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 656.593 | 993.628 | 7.261) Tj
+T*
+(best / best / off | 3/3 | 4801.803 | 847.460 | 0.991) Tj
+T*
+(best / best / poor | 3/3 | 657.377 | 1119.909 | 7.252) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 637.460 | 1065.752 | 7.489) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 661.953 | 993.628 | 7.212) Tj
+T*
+(best / off / best | 3/3 | 680.735 | 1004.198 | 7.013) Tj
+T*
+(best / off / off | 3/3 | 5284.342 | 867.780 | 0.902) Tj
+T*
+(best / off / poor | 3/3 | 679.888 | 1130.909 | 7.012) Tj
+T*
+(best / poor / best | 3/3 | 655.663 | 993.628 | 7.265) Tj
+T*
+(best / poor / off | 3/3 | 12437.104 | 847.460 | 0.383) Tj
+T*
+(best / poor / poor | 3/3 | 656.473 | 1119.909 | 7.251) Tj
+T*
+(off / best / best | 3/3 | 425.186 | 974.925 | 11.195) Tj
+T*
+(off / best / off | 3/3 | 4299.399 | 828.448 | 1.110) Tj
+T*
+(off / best / poor | 3/3 | 404.582 | 1046.264 | 11.765) Tj
+T*
+(off / off / best | 3/3 | 453.572 | 986.401 | 10.494) Tj
+T*
+(off / off / off | 3/3 | 4773.805 | 848.769 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 456.095 | 1046.264 | 10.436) Tj
+T*
+(off / poor / best | 3/3 | 425.950 | 974.925 | 11.175) Tj
+T*
+(off / poor / off | 3/3 | 11930.079 | 828.448 | 0.400) Tj
+T*
+(off / poor / poor | 3/3 | 404.493 | 1046.264 | 11.768) Tj
+T*
+(poor / best / best | 3/3 | 657.136 | 993.628 | 7.265) Tj
+T*
+(poor / best / off | 3/3 | 4822.285 | 847.460 | 0.989) Tj
+T*
+(poor / best / poor | 3/3 | 634.971 | 1065.752 | 7.518) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 637.524 | 1065.752 | 7.488) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 664.880 | 1119.909 | 7.180) Tj
+T*
+(poor / off / best | 3/3 | 678.403 | 1004.198 | 7.016) Tj
+T*
+(poor / off / off | 3/3 | 5296.135 | 867.780 | 0.900) Tj
+T*
+(poor / off / poor | 3/3 | 684.251 | 1065.752 | 6.977) Tj
+T*
+(poor / poor / best | 3/3 | 657.213 | 993.628 | 7.264) Tj
+T*
+(poor / poor / off | 3/3 | 12438.895 | 847.460 | 0.383) Tj
+T*
+(poor / poor / poor | 3/3 | 636.347 | 1065.752 | 7.502) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 896, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 401.612 | 1186.778 | 10.644) Tj
+T*
+(best / best / off | 3/3 | 4145.940 | 936.763 | 1.032) Tj
+T*
+(best / best / poor | 3/3 | 392.613 | 1336.263 | 10.898) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 391.676 | 1336.263 | 10.918) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 425.014 | 1214.560 | 10.048) Tj
+T*
+(best / off / best | 3/3 | 424.761 | 1336.278 | 10.071) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 12/18) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 3718 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(best / off / off | 3/3 | 4701.558 | 1088.446 | 0.909) Tj
+T*
+(best / off / poor | 3/3 | 428.660 | 1412.825 | 9.974) Tj
+T*
+(best / poor / best | 3/3 | 404.989 | 1186.778 | 10.555) Tj
+T*
+(best / poor / off | 3/3 | 14247.392 | 936.763 | 0.299) Tj
+T*
+(best / poor / poor | 3/3 | 394.854 | 1336.263 | 10.836) Tj
+T*
+(off / best / best | 3/3 | 280.437 | 1195.560 | 15.209) Tj
+T*
+(off / best / off | 3/3 | 3714.539 | 918.263 | 1.150) Tj
+T*
+(off / best / poor | 3/3 | 270.704 | 1316.798 | 15.756) Tj
+T*
+(off / off / best | 3/3 | 301.849 | 1344.560 | 14.137) Tj
+T*
+(off / off / off | 3/3 | 4269.676 | 1069.946 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 307.788 | 1394.825 | 13.858) Tj
+T*
+(off / poor / best | 3/3 | 283.169 | 1195.560 | 15.063) Tj
+T*
+(off / poor / off | 3/3 | 13846.048 | 918.263 | 0.308) Tj
+T*
+(off / poor / poor | 3/3 | 281.391 | 1316.798 | 15.165) Tj
+T*
+(poor / best / best | 3/3 | 401.718 | 1186.778 | 10.632) Tj
+T*
+(poor / best / off | 3/3 | 4141.355 | 936.763 | 1.031) Tj
+T*
+(poor / best / poor | 3/3 | 392.760 | 1336.263 | 10.894) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 392.766 | 1336.263 | 10.894) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 425.325 | 1186.778 | 10.060) Tj
+T*
+(poor / off / best | 3/3 | 425.582 | 1336.278 | 10.054) Tj
+T*
+(poor / off / off | 3/3 | 4700.430 | 1088.446 | 0.909) Tj
+T*
+(poor / off / poor | 3/3 | 429.308 | 1412.825 | 9.966) Tj
+T*
+(poor / poor / best | 3/3 | 405.504 | 1186.778 | 10.546) Tj
+T*
+(poor / poor / off | 3/3 | 14252.719 | 936.763 | 0.299) Tj
+T*
+(poor / poor / poor | 3/3 | 395.976 | 1336.263 | 10.805) Tj
+T*
+() Tj
+T*
+(Batch 4, prompt 896, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 709.336 | 1214.561 | 12.228) Tj
+T*
+(best / best / off | 3/3 | 8420.680 | 944.831 | 1.028) Tj
+T*
+(best / best / poor | 3/3 | 686.113 | 1336.264 | 12.647) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 689.124 | 1336.264 | 12.596) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 732.775 | 1198.564 | 11.833) Tj
+T*
+(best / off / best | 3/3 | 742.290 | 1363.561 | 11.682) Tj
+T*
+(best / off / off | 3/3 | 9543.085 | 1113.932 | 0.910) Tj
+T*
+(best / off / poor | 3/3 | 745.702 | 1412.826 | 11.634) Tj
+T*
+(best / poor / best | 3/3 | 712.334 | 1214.561 | 12.173) Tj
+T*
+(best / poor / off | 3/3 | 29328.710 | 944.831 | 0.296) Tj
+T*
+(best / poor / poor | 3/3 | 689.840 | 1336.264 | 12.583) Tj
+T*
+(off / best / best | 3/3 | 473.543 | 1182.611 | 18.311) Tj
+T*
+(off / best / off | 3/3 | 7543.311 | 927.729 | 1.149) Tj
+T*
+(off / best / poor | 3/3 | 451.707 | 1316.799 | 19.196) Tj
+T*
+(off / off / best | 3/3 | 512.826 | 1330.326 | 16.908) Tj
+T*
+(off / off / off | 3/3 | 8671.110 | 1095.307 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 515.321 | 1394.826 | 16.827) Tj
+T*
+(off / poor / best | 3/3 | 477.588 | 1182.611 | 18.156) Tj
+T*
+(off / poor / off | 3/3 | 28425.459 | 927.729 | 0.304) Tj
+T*
+(off / poor / poor | 3/3 | 455.307 | 1316.799 | 19.045) Tj
+T*
+(poor / best / best | 3/3 | 710.014 | 1198.564 | 12.225) Tj
+T*
+(poor / best / off | 3/3 | 8427.406 | 944.831 | 1.028) Tj
+T*
+(poor / best / poor | 3/3 | 688.133 | 1336.264 | 12.614) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 687.398 | 1336.264 | 12.627) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 732.076 | 1198.564 | 11.845) Tj
+T*
+(poor / off / best | 3/3 | 743.309 | 1346.803 | 11.678) Tj
+T*
+(poor / off / off | 3/3 | 9543.518 | 1113.932 | 0.909) Tj
+T*
+(poor / off / poor | 3/3 | 745.960 | 1412.826 | 11.635) Tj
+T*
+(poor / poor / best | 3/3 | 712.756 | 1198.564 | 12.178) Tj
+T*
+(poor / poor / off | 3/3 | 29333.313 | 944.831 | 0.296) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 13/18) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 3572 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(poor / poor / poor | 3/3 | 689.179 | 1336.264 | 12.582) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 32, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 316.015 | 765.672 | 1.182) Tj
+T*
+(best / best / off | 3/3 | 435.357 | 740.533 | 0.858) Tj
+T*
+(best / best / poor | 3/3 | 309.583 | 784.989 | 1.208) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 315.478 | 784.989 | 1.183) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 318.877 | 765.672 | 1.175) Tj
+T*
+(best / off / best | 3/3 | 328.252 | 765.672 | 1.138) Tj
+T*
+(best / off / off | 3/3 | 441.673 | 740.330 | 0.846) Tj
+T*
+(best / off / poor | 3/3 | 333.271 | 784.989 | 1.124) Tj
+T*
+(best / poor / best | 3/3 | 316.471 | 765.672 | 1.181) Tj
+T*
+(best / poor / off | 3/3 | 619.245 | 740.533 | 0.604) Tj
+T*
+(best / poor / poor | 3/3 | 312.296 | 784.989 | 1.200) Tj
+T*
+(off / best / best | 3/3 | 203.949 | 744.063 | 1.831) Tj
+T*
+(off / best / off | 3/3 | 370.441 | 722.408 | 1.008) Tj
+T*
+(off / best / poor | 3/3 | 194.717 | 767.104 | 1.924) Tj
+T*
+(off / off / best | 3/3 | 216.368 | 744.063 | 1.732) Tj
+T*
+(off / off / off | 3/3 | 373.678 | 722.408 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 217.675 | 767.104 | 1.721) Tj
+T*
+(off / poor / best | 3/3 | 201.850 | 744.063 | 1.856) Tj
+T*
+(off / poor / off | 3/3 | 550.957 | 722.408 | 0.678) Tj
+T*
+(off / poor / poor | 3/3 | 194.574 | 767.104 | 1.926) Tj
+T*
+(poor / best / best | 3/3 | 315.507 | 765.672 | 1.184) Tj
+T*
+(poor / best / off | 3/3 | 437.067 | 740.533 | 0.856) Tj
+T*
+(poor / best / poor | 3/3 | 310.047 | 784.989 | 1.208) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 309.736 | 784.989 | 1.210) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 315.700 | 1296.563 | 1.185) Tj
+T*
+(poor / off / best | 3/3 | 328.319 | 765.672 | 1.141) Tj
+T*
+(poor / off / off | 3/3 | 442.449 | 740.330 | 0.845) Tj
+T*
+(poor / off / poor | 3/3 | 333.050 | 784.989 | 1.125) Tj
+T*
+(poor / poor / best | 3/3 | 316.294 | 765.672 | 1.185) Tj
+T*
+(poor / poor / off | 3/3 | 619.801 | 740.533 | 0.603) Tj
+T*
+(poor / poor / poor | 3/3 | 309.864 | 784.989 | 1.209) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 32, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 641.522 | 774.463 | 1.519) Tj
+T*
+(best / best / off | 3/3 | 1118.358 | 754.061 | 0.873) Tj
+T*
+(best / best / poor | 3/3 | 619.043 | 817.066 | 1.574) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 624.982 | 817.066 | 1.563) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 641.851 | 774.463 | 1.529) Tj
+T*
+(best / off / best | 3/3 | 666.059 | 774.463 | 1.473) Tj
+T*
+(best / off / off | 3/3 | 1136.555 | 754.152 | 0.858) Tj
+T*
+(best / off / poor | 3/3 | 673.472 | 817.066 | 1.452) Tj
+T*
+(best / poor / best | 3/3 | 642.383 | 774.463 | 1.523) Tj
+T*
+(best / poor / off | 3/3 | 1641.388 | 754.061 | 0.594) Tj
+T*
+(best / poor / poor | 3/3 | 623.278 | 817.066 | 1.564) Tj
+T*
+(off / best / best | 3/3 | 401.271 | 756.846 | 2.445) Tj
+T*
+(off / best / off | 3/3 | 967.512 | 736.631 | 1.014) Tj
+T*
+(off / best / poor | 3/3 | 384.252 | 799.332 | 2.553) Tj
+T*
+(off / off / best | 3/3 | 429.257 | 756.846 | 2.280) Tj
+T*
+(off / off / off | 3/3 | 976.326 | 736.631 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 434.975 | 799.332 | 2.250) Tj
+T*
+(off / poor / best | 3/3 | 400.779 | 756.846 | 2.448) Tj
+T*
+(off / poor / off | 3/3 | 1490.088 | 736.631 | 0.656) Tj
+T*
+(off / poor / poor | 3/3 | 384.382 | 799.332 | 2.551) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 14/18) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 3623 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(poor / best / best | 3/3 | 631.214 | 1296.565 | 1.554) Tj
+T*
+(poor / best / off | 3/3 | 1117.932 | 754.061 | 0.872) Tj
+T*
+(poor / best / poor | 3/3 | 612.978 | 817.066 | 1.597) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 613.774 | 817.066 | 1.594) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 629.370 | 774.463 | 1.555) Tj
+T*
+(poor / off / best | 3/3 | 653.304 | 1296.565 | 1.500) Tj
+T*
+(poor / off / off | 3/3 | 1135.964 | 754.152 | 0.858) Tj
+T*
+(poor / off / poor | 3/3 | 660.511 | 817.066 | 1.485) Tj
+T*
+(poor / poor / best | 3/3 | 630.401 | 1296.565 | 1.553) Tj
+T*
+(poor / poor / off | 3/3 | 1645.584 | 754.061 | 0.593) Tj
+T*
+(poor / poor / poor | 3/3 | 614.946 | 817.066 | 1.593) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 128, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 317.860 | 860.825 | 3.479) Tj
+T*
+(best / best / off | 3/3 | 1209.906 | 785.465 | 0.914) Tj
+T*
+(best / best / poor | 3/3 | 319.620 | 1344.106 | 3.465) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 309.554 | 898.212 | 3.571) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 319.074 | 1344.106 | 3.465) Tj
+T*
+(best / off / best | 3/3 | 334.767 | 860.825 | 3.298) Tj
+T*
+(best / off / off | 3/3 | 1258.603 | 787.106 | 0.881) Tj
+T*
+(best / off / poor | 3/3 | 331.983 | 1344.106 | 3.337) Tj
+T*
+(best / poor / best | 3/3 | 323.015 | 860.825 | 3.429) Tj
+T*
+(best / poor / off | 3/3 | 1978.018 | 785.465 | 0.559) Tj
+T*
+(best / poor / poor | 3/3 | 324.119 | 1344.106 | 3.413) Tj
+T*
+(off / best / best | 3/3 | 203.868 | 843.497 | 5.446) Tj
+T*
+(off / best / off | 3/3 | 1058.244 | 768.161 | 1.043) Tj
+T*
+(off / best / poor | 3/3 | 193.698 | 880.158 | 5.731) Tj
+T*
+(off / off / best | 3/3 | 217.861 | 845.138 | 5.096) Tj
+T*
+(off / off / off | 3/3 | 1105.499 | 768.161 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 219.574 | 880.158 | 5.056) Tj
+T*
+(off / poor / best | 3/3 | 203.293 | 843.497 | 5.461) Tj
+T*
+(off / poor / off | 3/3 | 1829.666 | 768.161 | 0.604) Tj
+T*
+(off / poor / poor | 3/3 | 193.549 | 880.158 | 5.736) Tj
+T*
+(poor / best / best | 3/3 | 317.929 | 860.825 | 3.484) Tj
+T*
+(poor / best / off | 3/3 | 1213.862 | 785.465 | 0.913) Tj
+T*
+(poor / best / poor | 3/3 | 309.587 | 898.212 | 3.584) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 310.181 | 898.212 | 3.579) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 318.390 | 860.825 | 3.481) Tj
+T*
+(poor / off / best | 3/3 | 329.541 | 860.825 | 3.368) Tj
+T*
+(poor / off / off | 3/3 | 1260.810 | 787.106 | 0.879) Tj
+T*
+(poor / off / poor | 3/3 | 332.157 | 898.212 | 3.342) Tj
+T*
+(poor / poor / best | 3/3 | 317.697 | 860.825 | 3.490) Tj
+T*
+(poor / poor / off | 3/3 | 1981.434 | 785.465 | 0.558) Tj
+T*
+(poor / poor / poor | 3/3 | 310.340 | 898.212 | 3.577) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 128, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 632.505 | 876.304 | 3.914) Tj
+T*
+(best / best / off | 3/3 | 2710.949 | 801.774 | 0.914) Tj
+T*
+(best / best / poor | 3/3 | 613.652 | 923.380 | 4.034) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 611.262 | 923.380 | 4.050) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 632.634 | 1344.108 | 3.913) Tj
+T*
+(best / off / best | 3/3 | 655.268 | 876.304 | 3.778) Tj
+T*
+(best / off / off | 3/3 | 2812.857 | 801.774 | 0.880) Tj
+T*
+(best / off / poor | 3/3 | 659.661 | 923.380 | 3.766) Tj
+T*
+(best / poor / best | 3/3 | 633.211 | 876.304 | 3.909) Tj
+T*
+(best / poor / off | 3/3 | 4499.256 | 801.774 | 0.551) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 15/18) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 3628 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(best / poor / poor | 3/3 | 613.689 | 923.380 | 4.036) Tj
+T*
+(off / best / best | 3/3 | 402.160 | 857.812 | 6.196) Tj
+T*
+(off / best / off | 3/3 | 2381.521 | 784.047 | 1.041) Tj
+T*
+(off / best / poor | 3/3 | 382.141 | 905.654 | 6.521) Tj
+T*
+(off / off / best | 3/3 | 428.357 | 857.858 | 5.817) Tj
+T*
+(off / off / off | 3/3 | 2475.506 | 784.047 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 432.894 | 905.654 | 5.756) Tj
+T*
+(off / poor / best | 3/3 | 402.374 | 857.812 | 6.193) Tj
+T*
+(off / poor / off | 3/3 | 4186.386 | 784.047 | 0.592) Tj
+T*
+(off / poor / poor | 3/3 | 382.600 | 905.654 | 6.513) Tj
+T*
+(poor / best / best | 3/3 | 629.861 | 876.304 | 3.930) Tj
+T*
+(poor / best / off | 3/3 | 2711.194 | 801.774 | 0.915) Tj
+T*
+(poor / best / poor | 3/3 | 612.441 | 923.380 | 4.058) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 612.086 | 923.380 | 4.060) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 632.067 | 1344.108 | 3.937) Tj
+T*
+(poor / off / best | 3/3 | 655.918 | 876.304 | 3.799) Tj
+T*
+(poor / off / off | 3/3 | 2812.776 | 801.774 | 0.880) Tj
+T*
+(poor / off / poor | 3/3 | 655.276 | 923.380 | 3.793) Tj
+T*
+(poor / poor / best | 3/3 | 640.104 | 876.304 | 3.893) Tj
+T*
+(poor / poor / off | 3/3 | 4504.546 | 801.774 | 0.550) Tj
+T*
+(poor / poor / poor | 3/3 | 611.541 | 923.380 | 4.051) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 512, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 416.533 | 1264.219 | 10.330) Tj
+T*
+(best / best / off | 3/3 | 4355.764 | 976.073 | 0.988) Tj
+T*
+(best / best / poor | 3/3 | 404.918 | 1429.398 | 10.624) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 404.152 | 1429.398 | 10.644) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 429.462 | 1534.781 | 10.019) Tj
+T*
+(best / off / best | 3/3 | 434.217 | 1288.219 | 9.909) Tj
+T*
+(best / off / off | 3/3 | 4820.466 | 1001.456 | 0.892) Tj
+T*
+(best / off / poor | 3/3 | 437.324 | 1429.398 | 9.839) Tj
+T*
+(best / poor / best | 3/3 | 415.746 | 1264.219 | 10.350) Tj
+T*
+(best / poor / off | 3/3 | 11422.061 | 976.073 | 0.377) Tj
+T*
+(best / poor / poor | 3/3 | 404.604 | 1429.398 | 10.634) Tj
+T*
+(off / best / best | 3/3 | 291.261 | 1246.094 | 14.773) Tj
+T*
+(off / best / off | 3/3 | 3840.836 | 957.948 | 1.120) Tj
+T*
+(off / best / poor | 3/3 | 301.374 | 1411.273 | 14.277) Tj
+T*
+(off / off / best | 3/3 | 309.319 | 1270.094 | 13.911) Tj
+T*
+(off / off / off | 3/3 | 4302.831 | 983.331 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 315.899 | 1411.273 | 13.621) Tj
+T*
+(off / poor / best | 3/3 | 291.989 | 1246.094 | 14.736) Tj
+T*
+(off / poor / off | 3/3 | 10923.234 | 957.948 | 0.394) Tj
+T*
+(off / poor / poor | 3/3 | 303.481 | 1411.273 | 14.185) Tj
+T*
+(poor / best / best | 3/3 | 414.107 | 1264.219 | 10.388) Tj
+T*
+(poor / best / off | 3/3 | 4355.933 | 976.073 | 0.988) Tj
+T*
+(poor / best / poor | 3/3 | 405.039 | 1429.398 | 10.620) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 404.465 | 1429.398 | 10.638) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 426.699 | 1534.781 | 10.081) Tj
+T*
+(poor / off / best | 3/3 | 432.530 | 1288.219 | 9.948) Tj
+T*
+(poor / off / off | 3/3 | 4823.960 | 1001.456 | 0.892) Tj
+T*
+(poor / off / poor | 3/3 | 436.647 | 1429.398 | 9.854) Tj
+T*
+(poor / poor / best | 3/3 | 413.731 | 1264.219 | 10.397) Tj
+T*
+(poor / poor / off | 3/3 | 11423.869 | 976.073 | 0.377) Tj
+T*
+(poor / poor / poor | 3/3 | 404.785 | 1429.398 | 10.627) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 512, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 16/18) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 37 0 R >>
+endobj
+37 0 obj
+<< /Length 3739 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(best / best / best | 3/3 | 728.197 | 1282.221 | 12.277) Tj
+T*
+(best / best / off | 3/3 | 9039.278 | 992.202 | 0.989) Tj
+T*
+(best / best / poor | 3/3 | 705.589 | 1429.400 | 12.673) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 707.191 | 1429.400 | 12.642) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 741.489 | 1534.783 | 12.057) Tj
+T*
+(best / off / best | 3/3 | 756.470 | 1306.221 | 11.819) Tj
+T*
+(best / off / off | 3/3 | 9972.064 | 1033.994 | 0.896) Tj
+T*
+(best / off / poor | 3/3 | 762.546 | 1429.400 | 11.726) Tj
+T*
+(best / poor / best | 3/3 | 728.554 | 1282.221 | 12.271) Tj
+T*
+(best / poor / off | 3/3 | 24004.220 | 992.202 | 0.372) Tj
+T*
+(best / poor / poor | 3/3 | 706.351 | 1429.400 | 12.657) Tj
+T*
+(off / best / best | 3/3 | 492.281 | 1516.658 | 18.164) Tj
+T*
+(off / best / off | 3/3 | 7995.352 | 974.077 | 1.118) Tj
+T*
+(off / best / poor | 3/3 | 489.930 | 1411.275 | 18.252) Tj
+T*
+(off / off / best | 3/3 | 521.963 | 1540.658 | 17.131) Tj
+T*
+(off / off / off | 3/3 | 8940.378 | 1015.869 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 528.155 | 1411.275 | 16.931) Tj
+T*
+(off / poor / best | 3/3 | 493.281 | 1516.658 | 18.128) Tj
+T*
+(off / poor / off | 3/3 | 22926.576 | 974.077 | 0.390) Tj
+T*
+(off / poor / poor | 3/3 | 494.150 | 1411.275 | 18.094) Tj
+T*
+(poor / best / best | 3/3 | 728.259 | 1282.221 | 12.279) Tj
+T*
+(poor / best / off | 3/3 | 9041.771 | 992.202 | 0.989) Tj
+T*
+(poor / best / poor | 3/3 | 704.943 | 1429.400 | 12.685) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 707.569 | 1429.400 | 12.638) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 741.032 | 1534.783 | 12.067) Tj
+T*
+(poor / off / best | 3/3 | 754.890 | 1306.221 | 11.843) Tj
+T*
+(poor / off / off | 3/3 | 9975.681 | 1033.994 | 0.896) Tj
+T*
+(poor / off / poor | 3/3 | 762.184 | 1429.400 | 11.732) Tj
+T*
+(poor / poor / best | 3/3 | 726.464 | 1282.221 | 12.309) Tj
+T*
+(poor / poor / off | 3/3 | 23967.894 | 992.202 | 0.373) Tj
+T*
+(poor / poor / poor | 3/3 | 708.861 | 1429.400 | 12.615) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 896, output 32) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 524.244 | 1726.456 | 16.026) Tj
+T*
+(best / best / off | 3/3 | 7984.581 | 1166.682 | 1.052) Tj
+T*
+(best / best / poor | 3/3 | 549.799 | 1981.211 | 15.266) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 518.274 | 1981.211 | 16.141) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 637.721 | 1981.211 | 13.161) Tj
+T*
+(best / off / best | 3/3 | 563.012 | 2019.456 | 14.858) Tj
+T*
+(best / off / off | 3/3 | 9257.514 | 1470.995 | 0.907) Tj
+T*
+(best / off / poor | 3/3 | 565.010 | 2120.222 | 14.809) Tj
+T*
+(best / poor / best | 3/3 | 528.004 | 1726.456 | 15.887) Tj
+T*
+(best / poor / off | 3/3 | 28122.833 | 1166.682 | 0.299) Tj
+T*
+(best / poor / poor | 3/3 | 554.782 | 1981.211 | 15.130) Tj
+T*
+(off / best / best | 3/3 | 437.265 | 1656.206 | 19.192) Tj
+T*
+(off / best / off | 3/3 | 7150.767 | 1149.104 | 1.173) Tj
+T*
+(off / best / poor | 3/3 | 466.241 | 1964.086 | 18.010) Tj
+T*
+(off / off / best | 3/3 | 430.290 | 1947.659 | 19.551) Tj
+T*
+(off / off / off | 3/3 | 8401.116 | 1452.870 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 433.406 | 2099.347 | 19.401) Tj
+T*
+(off / poor / best | 3/3 | 440.892 | 1656.206 | 19.017) Tj
+T*
+(off / poor / off | 3/3 | 27224.055 | 1149.104 | 0.308) Tj
+T*
+(off / poor / poor | 3/3 | 469.972 | 1964.086 | 17.848) Tj
+T*
+(poor / best / best | 3/3 | 522.468 | 1671.714 | 16.102) Tj
+T*
+(poor / best / off | 3/3 | 7963.886 | 1166.682 | 1.055) Tj
+T*
+(poor / best / poor | 3/3 | 549.531 | 1981.211 | 15.288) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 518.411 | 1981.211 | 16.136) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 17/18) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 39 0 R >>
+endobj
+39 0 obj
+<< /Length 3149 >>
+stream
+0.06 0.16 0.25 rg BT /F1 8.6 Tf 12 TL 40 800 Td
+(poor / joint_poor / joint_poor | 3/3 | 637.194 | 1981.211 | 13.185) Tj
+T*
+(poor / off / best | 3/3 | 561.603 | 1964.440 | 14.903) Tj
+T*
+(poor / off / off | 3/3 | 9256.839 | 1470.995 | 0.908) Tj
+T*
+(poor / off / poor | 3/3 | 564.825 | 2120.222 | 14.810) Tj
+T*
+(poor / poor / best | 3/3 | 524.026 | 1671.714 | 16.015) Tj
+T*
+(poor / poor / off | 3/3 | 28091.570 | 1166.682 | 0.299) Tj
+T*
+(poor / poor / poor | 3/3 | 553.694 | 1981.211 | 15.194) Tj
+T*
+() Tj
+T*
+(Batch 8, prompt 896, output 64) Tj
+T*
+(LoRA / Attention / Cache | pass/seeds | ms | peak MiB | paired speed ratio) Tj
+T*
+(best / best / best | 3/3 | 839.150 | 1726.458 | 20.381) Tj
+T*
+(best / best / off | 3/3 | 16259.822 | 1182.084 | 1.052) Tj
+T*
+(best / best / poor | 3/3 | 869.207 | 1981.213 | 19.672) Tj
+T*
+(best / joint_best / joint_best | 3/3 | 814.688 | 1981.213 | 20.993) Tj
+T*
+(best / joint_poor / joint_poor | 3/3 | 1027.173 | 1981.213 | 16.650) Tj
+T*
+(best / off / best | 3/3 | 885.304 | 2019.458 | 19.314) Tj
+T*
+(best / off / off | 3/3 | 18826.383 | 1519.033 | 0.908) Tj
+T*
+(best / off / poor | 3/3 | 890.443 | 2120.224 | 19.207) Tj
+T*
+(best / poor / best | 3/3 | 835.569 | 1726.458 | 20.468) Tj
+T*
+(best / poor / off | 3/3 | 57735.381 | 1182.084 | 0.296) Tj
+T*
+(best / poor / poor | 3/3 | 876.815 | 1981.213 | 19.501) Tj
+T*
+(off / best / best | 3/3 | 670.517 | 1674.021 | 25.501) Tj
+T*
+(off / best / off | 3/3 | 14578.435 | 1164.089 | 1.173) Tj
+T*
+(off / best / poor | 3/3 | 672.936 | 1710.583 | 25.409) Tj
+T*
+(off / off / best | 3/3 | 640.505 | 1965.021 | 26.696) Tj
+T*
+(off / off / off | 3/3 | 17098.959 | 1500.908 | 1.000) Tj
+T*
+(off / off / poor | 3/3 | 643.255 | 2001.583 | 26.582) Tj
+T*
+(off / poor / best | 3/3 | 677.854 | 1674.021 | 25.216) Tj
+T*
+(off / poor / off | 3/3 | 56040.546 | 1164.089 | 0.305) Tj
+T*
+(off / poor / poor | 3/3 | 680.195 | 1710.583 | 25.138) Tj
+T*
+(poor / best / best | 3/3 | 834.796 | 1689.896 | 20.484) Tj
+T*
+(poor / best / off | 3/3 | 16254.277 | 1182.084 | 1.051) Tj
+T*
+(poor / best / poor | 3/3 | 871.658 | 1981.213 | 19.621) Tj
+T*
+(poor / joint_best / joint_best | 3/3 | 815.469 | 1981.213 | 20.968) Tj
+T*
+(poor / joint_poor / joint_poor | 3/3 | 1027.454 | 1981.213 | 16.646) Tj
+T*
+(poor / off / best | 3/3 | 882.353 | 1982.896 | 19.383) Tj
+T*
+(poor / off / off | 3/3 | 18833.499 | 1519.033 | 0.907) Tj
+T*
+(poor / off / poor | 3/3 | 888.441 | 2120.224 | 19.246) Tj
+T*
+(poor / poor / best | 3/3 | 835.016 | 1689.896 | 20.482) Tj
+T*
+(poor / poor / off | 3/3 | 57691.752 | 1182.084 | 0.296) Tj
+T*
+(poor / poor / poor | 3/3 | 878.618 | 1981.213 | 19.435) Tj
+T*
+() Tj
+T*
+(## Source and provenance) Tj
+T*
+(Study: 20261116_ax_reference_v1) Tj
+T*
+(Source and dataset hashes: ../SNAPSHOT_SHA256.json; frozen plans include prior selection/trial hashes.) Tj
+T*
+(Raw timings, numerical errors and dtype audits: calibration-*.json and confirmation-*.json.) Tj
+T*
+(Natural-task outputs: quality-*.json. Training and checkpoint hashes: training.json.) Tj
+T*
+(No test score is used to select configurations. Diagnostic results are retained.) Tj
+ET BT /F1 8 Tf 40 55 Td (Optimization matrix | page 18/18) Tj ET
+endstream
+endobj
+xref
+0 40
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000233 00000 n 
+0000000301 00000 n 
+0000000427 00000 n 
+0000004930 00000 n 
+0000005056 00000 n 
+0000010322 00000 n 
+0000010448 00000 n 
+0000015027 00000 n 
+0000015155 00000 n 
+0000019512 00000 n 
+0000019640 00000 n 
+0000023289 00000 n 
+0000023417 00000 n 
+0000027038 00000 n 
+0000027166 00000 n 
+0000030846 00000 n 
+0000030974 00000 n 
+0000034641 00000 n 
+0000034769 00000 n 
+0000038397 00000 n 
+0000038525 00000 n 
+0000042229 00000 n 
+0000042357 00000 n 
+0000046007 00000 n 
+0000046135 00000 n 
+0000049845 00000 n 
+0000049973 00000 n 
+0000053744 00000 n 
+0000053872 00000 n 
+0000057497 00000 n 
+0000057625 00000 n 
+0000061301 00000 n 
+0000061429 00000 n 
+0000065110 00000 n 
+0000065238 00000 n 
+0000069030 00000 n 
+0000069158 00000 n 
+trailer
+<< /Size 40 /Root 1 0 R >>
+startxref
+72360
+%%EOF
