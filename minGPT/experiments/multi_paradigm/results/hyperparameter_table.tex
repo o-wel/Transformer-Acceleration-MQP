@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{tabularx}
+\begin{document}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{r r r r r r r r r r r}
+\toprule
+Trial & \makecell{Learning\\rate} & \makecell{Batch\\size} & Length & Rank & $\alpha$ & \makecell{Train time\\(s)} & \makecell{Train memory\\(MiB)} & \makecell{Inference time\\(s)} & \makecell{Validation\\loss} & \makecell{Validation\\accuracy (\%)} \\
+\midrule
+\endhead
+0 & $2.96\times10^{-3}$ & 2 & 512 & 8 & 16.0 & 16.83 & 2973.1 & 47.59 & 0.2822 & 42.50\% \\
+1 & $9.74\times10^{-5}$ & 8 & 128 & 8 & 16.0 & 14.51 & 2489.1 & 47.54 & 0.1172 & 44.17\% \\
+2 & $2.81\times10^{-5}$ & 4 & 256 & 2 & 8.0 & 15.52 & 2635.2 & 47.60 & 0.7709 & 17.50\% \\
+3 & $5.92\times10^{-4}$ & 16 & 128 & 16 & 32.0 & 26.78 & 4286.2 & 47.69 & 0.0757 & 55.00\% \\
+4 & $2.35\times10^{-4}$ & 4 & 256 & 32 & 64.0 & 15.44 & 2691.5 & 47.76 & 0.0992 & 47.50\% \\
+5 & $1.59\times10^{-5}$ & 16 & 512 & 2 & 4.0 & 117.28 & 18805.6 & 47.48 & 1.6217 & 6.67\% \\
+6 & $7.91\times10^{-5}$ & 2 & 128 & 16 & 8.0 & 9.58 & 1176.7 & 47.89 & 0.3733 & 44.17\% \\
+7 & $8.19\times10^{-4}$ & 8 & 512 & 4 & 32.0 & 60.90 & 9761.4 & 48.45 & 0.0949 & 51.67\% \\
+8 & $1.23\times10^{-3}$ & 4 & 128 & 2 & 8.0 & 9.94 & 1601.8 & 47.56 & 0.0941 & 54.17\% \\
+9 & $4.3\times10^{-5}$ & 16 & 256 & 32 & 32.0 & 55.90 & 8530.0 & 48.06 & 0.1359 & 37.50\% \\
+10 & $7.13\times10^{-4}$ & 8 & 128 & 2 & 8.0 & 14.89 & 2477.8 & 48.41 & 0.0818 & 45.83\% \\
+11 & $3.9\times10^{-4}$ & 8 & 128 & 16 & 16.0 & 14.51 & 2504.1 & 48.20 & 0.0730 & 57.50\% \\
+\rowcolor{gray!18} 12 & $1.57\times10^{-3}$ & 2 & 128 & 2 & 8.0 & 9.39 & 1152.4 & 47.17 & 0.1492 & 49.17\% \\
+13 & $9.89\times10^{-4}$ & 2 & 128 & 2 & 8.0 & 9.38 & 1152.4 & 47.49 & 0.1070 & 45.83\% \\
+14 & $2.02\times10^{-3}$ & 2 & 128 & 2 & 4.0 & 9.55 & 1152.4 & 48.26 & 0.1107 & 50.00\% \\
+15 & $2.25\times10^{-3}$ & 4 & 128 & 2 & 8.0 & 9.75 & 1601.8 & 48.14 & 0.1433 & 46.67\% \\
+16 & $1.42\times10^{-3}$ & 2 & 128 & 2 & 8.0 & 10.22 & 1152.4 & 48.91 & 0.1755 & 37.50\% \\
+17 & $3\times10^{-3}$ & 2 & 128 & 32 & 64.0 & 9.56 & 1204.5 & 47.86 & 1.3306 & 0.00\% \\
+18 & $1\times10^{-5}$ & 2 & 512 & 32 & 4.0 & 16.95 & 3018.1 & 48.40 & 2.4110 & 11.67\% \\
+19 & $2.69\times10^{-4}$ & 2 & 128 & 8 & 64.0 & 9.54 & 1162.8 & 47.77 & 0.1412 & 50.00\% \\
+\bottomrule
+\end{longtable}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Xccrrrr@{}}
+\toprule
+Run & LoRA rank & LoRA $\alpha$ & \shortstack{Request\\time (ms)} & \shortstack{Speedup\\vs. baseline} & \shortstack{Peak GPU\\memory (MiB)} & \shortstack{Memory\\change} \\
+\midrule
+Baseline & --- & --- & 31423.9 & $1.00\times$ & 1324.9 & $0.0\%$ \\
+\textbf{Best LoRA configuration} & 2 & 8.0 & 47172.2 & $0.67\times$ & 702.9 & $-46.9\%$ \\
+Worst LoRA configuration & 2 & 4.0 & 47483.4 & $0.66\times$ & 702.9 & $-46.9\%$ \\
+\bottomrule
+\end{tabularx}
+\caption{Baseline and best/worst AX configurations. Best and worst are selected by the equal-weight mean of normalized configured objectives. Speedup is baseline request time divided by the displayed request time; memory change is relative to the baseline.}
+\end{table}
+\end{document}
